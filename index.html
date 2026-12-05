@@ -155,6 +155,18 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--accent-primary)
 .nycos-tk-right{background:var(--accent-primary);transition:background 700ms var(--ease-soft)}
 .nycos-tk-right.is-open{background:#242424}
 #kunqu .nycos-tk-right.is-open{background:#2F2C2A}
+/* Christmas: html.nycos-xmas is set by script until the end of Dec 28, 2026 (New York time); the hero string lights, snow and green button only exist then. */
+.xm-lights,.xm-snow-canvas{display:none}
+html.nycos-xmas .xm-lights,html.nycos-xmas .xm-snow-canvas{display:block}
+.xm-lights{position:absolute;left:0;right:0;top:0;height:46px;pointer-events:none;z-index:4}
+.xm-lights svg{display:block;width:100%;height:100%}
+.xm-bulb{animation:xm-twinkle 2.6s ease-in-out infinite}
+.xm-bulb:nth-child(4n+2){animation-delay:.65s}.xm-bulb:nth-child(4n+3){animation-delay:1.3s}.xm-bulb:nth-child(4n+4){animation-delay:1.95s}
+@keyframes xm-twinkle{0%,100%{opacity:.45}50%{opacity:1}}
+.xm-snow-canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:5}
+html.nycos-xmas .nycos-cta-xmas{background:#1f6b45 !important;border-color:#1f6b45 !important;color:#fff !important}
+html.nycos-xmas .nycos-cta-xmas:hover{background:#18573a !important;border-color:#18573a !important}
+@media (prefers-reduced-motion: reduce){.xm-bulb{animation:none}.xm-snow-canvas{display:none !important}}
 /* Halloween week: html.nycos-halloween is set by script until the end of Nov 1, 2026; the hero ghost and pumpkin only exist then. */
 .nycos-hero-ghost{display:none;position:absolute;left:-8px;bottom:calc(100% - 13px);width:32px}
 .nycos-hero-web{display:none;position:absolute;left:-25px;top:-9px;width:38px}
@@ -1007,6 +1019,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 <main data-screen-label="Home">
 
 <section style="position:relative;background:var(--surface-page);padding:68px 32px 24px;overflow-x:clip;overflow-y:visible">
+<div class="xm-lights" aria-hidden="true"><svg viewBox="0 0 2400 46" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg"><path d="M0,4Q50,30 100,4M100,4Q150,30 200,4M200,4Q250,30 300,4M300,4Q350,30 400,4M400,4Q450,30 500,4M500,4Q550,30 600,4M600,4Q650,30 700,4M700,4Q750,30 800,4M800,4Q850,30 900,4M900,4Q950,30 1000,4M1000,4Q1050,30 1100,4M1100,4Q1150,30 1200,4M1200,4Q1250,30 1300,4M1300,4Q1350,30 1400,4M1400,4Q1450,30 1500,4M1500,4Q1550,30 1600,4M1600,4Q1650,30 1700,4M1700,4Q1750,30 1800,4M1800,4Q1850,30 1900,4M1900,4Q1950,30 2000,4M2000,4Q2050,30 2100,4M2100,4Q2150,30 2200,4M2200,4Q2250,30 2300,4M2300,4Q2350,30 2400,4" fill="none" stroke="#6d6a5c" stroke-width="1.4"/><g><g class="xm-bulb"><circle cx="20" cy="19.3" r="9" fill="#d94343" opacity=".22"/><rect x="18.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="20" cy="18.3" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="50" cy="24.0" r="9" fill="#f2b84b" opacity=".22"/><rect x="48.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="50" cy="23.0" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="80" cy="19.3" r="9" fill="#3f9a6a" opacity=".22"/><rect x="78.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="80" cy="18.3" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="120" cy="19.3" r="9" fill="#6f86e8" opacity=".22"/><rect x="118.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="120" cy="18.3" rx="3.3" ry="4.8" fill="#6f86e8"/></g><g class="xm-bulb"><circle cx="150" cy="24.0" r="9" fill="#d94343" opacity=".22"/><rect x="148.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="150" cy="23.0" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="180" cy="19.3" r="9" fill="#f2b84b" opacity=".22"/><rect x="178.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="180" cy="18.3" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="220" cy="19.3" r="9" fill="#3f9a6a" opacity=".22"/><rect x="218.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="220" cy="18.3" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="250" cy="24.0" r="9" fill="#6f86e8" opacity=".22"/><rect x="248.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="250" cy="23.0" rx="3.3" ry="4.8" fill="#6f86e8"/></g><g class="xm-bulb"><circle cx="280" cy="19.3" r="9" fill="#d94343" opacity=".22"/><rect x="278.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="280" cy="18.3" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="320" cy="19.3" r="9" fill="#f2b84b" opacity=".22"/><rect x="318.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="320" cy="18.3" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="350" cy="24.0" r="9" fill="#3f9a6a" opacity=".22"/><rect x="348.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="350" cy="23.0" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="380" cy="19.3" r="9" fill="#6f86e8" opacity=".22"/><rect x="378.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="380" cy="18.3" rx="3.3" ry="4.8" fill="#6f86e8"/></g><g class="xm-bulb"><circle cx="420" cy="19.3" r="9" fill="#d94343" opacity=".22"/><rect x="418.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="420" cy="18.3" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="450" cy="24.0" r="9" fill="#f2b84b" opacity=".22"/><rect x="448.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="450" cy="23.0" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="480" cy="19.3" r="9" fill="#3f9a6a" opacity=".22"/><rect x="478.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="480" cy="18.3" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="520" cy="19.3" r="9" fill="#6f86e8" opacity=".22"/><rect x="518.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="520" cy="18.3" rx="3.3" ry="4.8" fill="#6f86e8"/></g><g class="xm-bulb"><circle cx="550" cy="24.0" r="9" fill="#d94343" opacity=".22"/><rect x="548.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="550" cy="23.0" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="580" cy="19.3" r="9" fill="#f2b84b" opacity=".22"/><rect x="578.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="580" cy="18.3" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="620" cy="19.3" r="9" fill="#3f9a6a" opacity=".22"/><rect x="618.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="620" cy="18.3" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="650" cy="24.0" r="9" fill="#6f86e8" opacity=".22"/><rect x="648.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="650" cy="23.0" rx="3.3" ry="4.8" fill="#6f86e8"/></g><g class="xm-bulb"><circle cx="680" cy="19.3" r="9" fill="#d94343" opacity=".22"/><rect x="678.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="680" cy="18.3" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="720" cy="19.3" r="9" fill="#f2b84b" opacity=".22"/><rect x="718.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="720" cy="18.3" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="750" cy="24.0" r="9" fill="#3f9a6a" opacity=".22"/><rect x="748.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="750" cy="23.0" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="780" cy="19.3" r="9" fill="#6f86e8" opacity=".22"/><rect x="778.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="780" cy="18.3" rx="3.3" ry="4.8" fill="#6f86e8"/></g><g class="xm-bulb"><circle cx="820" cy="19.3" r="9" fill="#d94343" opacity=".22"/><rect x="818.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="820" cy="18.3" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="850" cy="24.0" r="9" fill="#f2b84b" opacity=".22"/><rect x="848.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="850" cy="23.0" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="880" cy="19.3" r="9" fill="#3f9a6a" opacity=".22"/><rect x="878.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="880" cy="18.3" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="920" cy="19.3" r="9" fill="#6f86e8" opacity=".22"/><rect x="918.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="920" cy="18.3" rx="3.3" ry="4.8" fill="#6f86e8"/></g><g class="xm-bulb"><circle cx="950" cy="24.0" r="9" fill="#d94343" opacity=".22"/><rect x="948.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="950" cy="23.0" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="980" cy="19.3" r="9" fill="#f2b84b" opacity=".22"/><rect x="978.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="980" cy="18.3" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="1020" cy="19.3" r="9" fill="#3f9a6a" opacity=".22"/><rect x="1018.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1020" cy="18.3" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="1050" cy="24.0" r="9" fill="#6f86e8" opacity=".22"/><rect x="1048.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1050" cy="23.0" rx="3.3" ry="4.8" fill="#6f86e8"/></g><g class="xm-bulb"><circle cx="1080" cy="19.3" r="9" fill="#d94343" opacity=".22"/><rect x="1078.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1080" cy="18.3" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="1120" cy="19.3" r="9" fill="#f2b84b" opacity=".22"/><rect x="1118.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1120" cy="18.3" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="1150" cy="24.0" r="9" fill="#3f9a6a" opacity=".22"/><rect x="1148.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1150" cy="23.0" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="1180" cy="19.3" r="9" fill="#6f86e8" opacity=".22"/><rect x="1178.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1180" cy="18.3" rx="3.3" ry="4.8" fill="#6f86e8"/></g><g class="xm-bulb"><circle cx="1220" cy="19.3" r="9" fill="#d94343" opacity=".22"/><rect x="1218.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1220" cy="18.3" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="1250" cy="24.0" r="9" fill="#f2b84b" opacity=".22"/><rect x="1248.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1250" cy="23.0" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="1280" cy="19.3" r="9" fill="#3f9a6a" opacity=".22"/><rect x="1278.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1280" cy="18.3" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="1320" cy="19.3" r="9" fill="#6f86e8" opacity=".22"/><rect x="1318.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1320" cy="18.3" rx="3.3" ry="4.8" fill="#6f86e8"/></g><g class="xm-bulb"><circle cx="1350" cy="24.0" r="9" fill="#d94343" opacity=".22"/><rect x="1348.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1350" cy="23.0" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="1380" cy="19.3" r="9" fill="#f2b84b" opacity=".22"/><rect x="1378.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1380" cy="18.3" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="1420" cy="19.3" r="9" fill="#3f9a6a" opacity=".22"/><rect x="1418.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1420" cy="18.3" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="1450" cy="24.0" r="9" fill="#6f86e8" opacity=".22"/><rect x="1448.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1450" cy="23.0" rx="3.3" ry="4.8" fill="#6f86e8"/></g><g class="xm-bulb"><circle cx="1480" cy="19.3" r="9" fill="#d94343" opacity=".22"/><rect x="1478.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1480" cy="18.3" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="1520" cy="19.3" r="9" fill="#f2b84b" opacity=".22"/><rect x="1518.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1520" cy="18.3" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="1550" cy="24.0" r="9" fill="#3f9a6a" opacity=".22"/><rect x="1548.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1550" cy="23.0" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="1580" cy="19.3" r="9" fill="#6f86e8" opacity=".22"/><rect x="1578.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1580" cy="18.3" rx="3.3" ry="4.8" fill="#6f86e8"/></g><g class="xm-bulb"><circle cx="1620" cy="19.3" r="9" fill="#d94343" opacity=".22"/><rect x="1618.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1620" cy="18.3" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="1650" cy="24.0" r="9" fill="#f2b84b" opacity=".22"/><rect x="1648.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1650" cy="23.0" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="1680" cy="19.3" r="9" fill="#3f9a6a" opacity=".22"/><rect x="1678.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1680" cy="18.3" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="1720" cy="19.3" r="9" fill="#6f86e8" opacity=".22"/><rect x="1718.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1720" cy="18.3" rx="3.3" ry="4.8" fill="#6f86e8"/></g><g class="xm-bulb"><circle cx="1750" cy="24.0" r="9" fill="#d94343" opacity=".22"/><rect x="1748.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1750" cy="23.0" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="1780" cy="19.3" r="9" fill="#f2b84b" opacity=".22"/><rect x="1778.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1780" cy="18.3" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="1820" cy="19.3" r="9" fill="#3f9a6a" opacity=".22"/><rect x="1818.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1820" cy="18.3" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="1850" cy="24.0" r="9" fill="#6f86e8" opacity=".22"/><rect x="1848.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1850" cy="23.0" rx="3.3" ry="4.8" fill="#6f86e8"/></g><g class="xm-bulb"><circle cx="1880" cy="19.3" r="9" fill="#d94343" opacity=".22"/><rect x="1878.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1880" cy="18.3" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="1920" cy="19.3" r="9" fill="#f2b84b" opacity=".22"/><rect x="1918.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1920" cy="18.3" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="1950" cy="24.0" r="9" fill="#3f9a6a" opacity=".22"/><rect x="1948.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1950" cy="23.0" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="1980" cy="19.3" r="9" fill="#6f86e8" opacity=".22"/><rect x="1978.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="1980" cy="18.3" rx="3.3" ry="4.8" fill="#6f86e8"/></g><g class="xm-bulb"><circle cx="2020" cy="19.3" r="9" fill="#d94343" opacity=".22"/><rect x="2018.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="2020" cy="18.3" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="2050" cy="24.0" r="9" fill="#f2b84b" opacity=".22"/><rect x="2048.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="2050" cy="23.0" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="2080" cy="19.3" r="9" fill="#3f9a6a" opacity=".22"/><rect x="2078.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="2080" cy="18.3" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="2120" cy="19.3" r="9" fill="#6f86e8" opacity=".22"/><rect x="2118.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="2120" cy="18.3" rx="3.3" ry="4.8" fill="#6f86e8"/></g><g class="xm-bulb"><circle cx="2150" cy="24.0" r="9" fill="#d94343" opacity=".22"/><rect x="2148.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="2150" cy="23.0" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="2180" cy="19.3" r="9" fill="#f2b84b" opacity=".22"/><rect x="2178.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="2180" cy="18.3" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="2220" cy="19.3" r="9" fill="#3f9a6a" opacity=".22"/><rect x="2218.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="2220" cy="18.3" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="2250" cy="24.0" r="9" fill="#6f86e8" opacity=".22"/><rect x="2248.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="2250" cy="23.0" rx="3.3" ry="4.8" fill="#6f86e8"/></g><g class="xm-bulb"><circle cx="2280" cy="19.3" r="9" fill="#d94343" opacity=".22"/><rect x="2278.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="2280" cy="18.3" rx="3.3" ry="4.8" fill="#d94343"/></g><g class="xm-bulb"><circle cx="2320" cy="19.3" r="9" fill="#f2b84b" opacity=".22"/><rect x="2318.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="2320" cy="18.3" rx="3.3" ry="4.8" fill="#f2b84b"/></g><g class="xm-bulb"><circle cx="2350" cy="24.0" r="9" fill="#3f9a6a" opacity=".22"/><rect x="2348.4" y="16.0" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="2350" cy="23.0" rx="3.3" ry="4.8" fill="#3f9a6a"/></g><g class="xm-bulb"><circle cx="2380" cy="19.3" r="9" fill="#6f86e8" opacity=".22"/><rect x="2378.4" y="11.3" width="3.2" height="3.2" fill="#8a7a55"/><ellipse cx="2380" cy="18.3" rx="3.3" ry="4.8" fill="#6f86e8"/></g></g></svg></div><canvas class="xm-snow-canvas" aria-hidden="true"></canvas>
 <div style="max-width:820px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">
 <span style="font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:var(--color-gold)">{{ t.aEyebrow }}</span>
 <div style="position:relative;max-width:100%"><h1 class="nycos-hero-h1" style="font-family:var(--font-display);font-weight:400;font-size:64px;line-height:1.05;letter-spacing:-0.08em;color:#22328c;margin:0;text-wrap:pretty">{{ t.cTitle }}</h1><span class="nycos-hero-pumpkin" aria-hidden="true"><img src="/assets/halloween-pumpkin.webp" alt="" width="339" height="294" decoding="async"><img class="nycos-pumpkin-lit" src="/assets/halloween-pumpkin-lit.webp" alt="" width="339" height="294" decoding="async"></span></div>
@@ -1014,7 +1027,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 <div class="nycos-hero-cta-row" style="position:relative;display:flex;gap:14px;margin-top:20px">
 
 <a href="{{ eventsUrl }}" onClick="{{ goEventsLink }}" style="position:relative;font-family:var(--font-body);font-weight:500;font-size:14.5px;letter-spacing:0.02em;padding:15px 30px;background:var(--accent-primary);color:#fff;border-radius:var(--radius-sm);text-decoration:none;white-space:nowrap;transition:background 160ms var(--ease-out),transform var(--press-out) var(--ease-press-out);" style-hover="background:var(--accent-primary-hover)" style-active="transform:scale(0.97);transition:transform var(--press-in) var(--ease-press-in)"><span class="nycos-hero-web" aria-hidden="true"><svg class="nycos-web-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="40.85,6.96 82.70,20.56 91.85,63.60 59.15,93.04 17.30,79.44 8.15,36.40" fill="#3b3b3d" stroke="#2f2f31" stroke-width="7" stroke-linejoin="round"/><g stroke="#F7F4EE" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="50" y1="50" x2="41.89" y2="11.85"/><line x1="50" y1="50" x2="78.98" y2="23.90"/><line x1="50" y1="50" x2="87.09" y2="62.05"/><line x1="50" y1="50" x2="58.11" y2="88.15"/><line x1="50" y1="50" x2="21.02" y2="76.10"/><line x1="50" y1="50" x2="12.91" y2="37.95"/><polygon points="41.89,11.85 78.98,23.90 87.09,62.05 58.11,88.15 21.02,76.10 12.91,37.95"/><polygon points="44.59,24.57 69.32,32.60 74.73,58.03 55.41,75.43 30.68,67.40 25.27,41.97"/><polygon points="47.30,37.28 59.66,41.30 62.36,54.02 52.70,62.72 40.34,58.70 37.64,45.98"/></g><g class="nycos-web-spider"><g stroke="#1b1b1d" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M42 44Q34 38 30 40M41.5 48Q32 46 28 50M41.5 52Q33 55 29 60M43 56Q37 62 35 68"/><path d="M58 44Q66 38 70 40M58.5 48Q68 46 72 50M58.5 52Q67 55 71 60M57 56Q63 62 65 68"/></g><ellipse cx="50" cy="55" rx="8.5" ry="10.5" fill="#1b1b1d"/><circle cx="50" cy="43.5" r="6" fill="#1b1b1d"/><circle cx="47.6" cy="42.5" r="1.5" fill="#F08A3C"/><circle cx="52.4" cy="42.5" r="1.5" fill="#F08A3C"/><ellipse cx="47" cy="52" rx="2.4" ry="3.6" fill="#4a4a4d" transform="rotate(-12 47 52)"/></g></svg></span>{{ t.cCta1 }}</a>
-<button type="button" onClick="{{ goPrograms }}" style="font-family:var(--font-body);font-weight:500;font-size:14.5px;letter-spacing:0.02em;padding:15px 30px;margin:0;background:transparent;color:var(--text-primary);border:1px solid var(--border-strong);border-radius:var(--radius-sm);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background 160ms var(--ease-out),border-color 160ms var(--ease-out),transform var(--press-out) var(--ease-press-out);" style-hover="background:var(--surface-page-alt);border-color:var(--text-primary)" style-active="transform:scale(0.97);transition:transform var(--press-in) var(--ease-press-in)">{{ t.cCta2 }}</button>
+<button type="button" class="nycos-cta-xmas" onClick="{{ goPrograms }}" style="font-family:var(--font-body);font-weight:500;font-size:14.5px;letter-spacing:0.02em;padding:15px 30px;margin:0;background:transparent;color:var(--text-primary);border:1px solid var(--border-strong);border-radius:var(--radius-sm);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background 160ms var(--ease-out),border-color 160ms var(--ease-out),transform var(--press-out) var(--ease-press-out);" style-hover="background:var(--surface-page-alt);border-color:var(--text-primary)" style-active="transform:scale(0.97);transition:transform var(--press-in) var(--ease-press-in)">{{ t.cCta2 }}</button>
 </div>
 </div>
 <div class="nycos-stack-wrap" style="position:relative;max-width:1200px;margin:76px auto 0;height:320px;display:flex;align-items:center;justify-content:center">
@@ -2075,7 +2088,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </div>
 <sc-if value="{{ e.hasLink }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:9px;align-items:flex-start">
-<a href="{{ eventbrite }}" target="_blank" rel="noopener" style="{{ e.btnStyle }}">{{ e.cta }}</a>
+<a href="{{ e.url }}" target="_blank" rel="noopener" style="{{ e.btnStyle }}">{{ e.cta }}</a>
 <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-tertiary);line-height:1.6">{{ e.price }}</span>
 </div>
 </sc-if>
@@ -2819,6 +2832,17 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </sc-for>
 </div>
 </sc-if>
+<sc-if value="{{ feJ.cur.hasPieces }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:6px;padding-top:18px;border-top:1px solid rgba(247,244,238,0.2)">
+<span style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(247,244,238,0.55)">{{ t.feOpPiecesK }}</span>
+<sc-for list="{{ feJ.cur.pieces }}" as="pc" hint-placeholder-count="3">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0;border-bottom:1px solid rgba(247,244,238,0.12)">
+<span style="font-family:var(--font-display);letter-spacing:-0.04em;font-size:20px;line-height:1.25;color:var(--color-paper)">{{ pc.name }}</span>
+<span style="font-family:var(--font-cjk-serif);font-size:14px;color:rgba(247,244,238,0.62);text-align:right;font-style:italic">{{ pc.alt }}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
 </div>
 </div>
 </div>
@@ -2874,6 +2898,17 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0;border-bottom:1px solid rgba(247,244,238,0.12)">
 <span style="font-family:var(--font-display);letter-spacing:-0.04em;font-size:20px;line-height:1.2;color:var(--color-paper)">{{ rl.name }}</span>
 <span style="font-family:var(--font-mono),var(--font-cjk-serif);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-gold-soft);text-align:right">{{ rl.role }}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ feK.cur.hasPieces }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:6px;padding-top:18px;border-top:1px solid rgba(247,244,238,0.2)">
+<span style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(247,244,238,0.55)">{{ t.feOpPiecesK }}</span>
+<sc-for list="{{ feK.cur.pieces }}" as="pc" hint-placeholder-count="3">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0;border-bottom:1px solid rgba(247,244,238,0.12)">
+<span style="font-family:var(--font-display);letter-spacing:-0.04em;font-size:20px;line-height:1.25;color:var(--color-paper)">{{ pc.name }}</span>
+<span style="font-family:var(--font-cjk-serif);font-size:14px;color:rgba(247,244,238,0.62);text-align:right;font-style:italic">{{ pc.alt }}</span>
 </div>
 </sc-for>
 </div>
@@ -3209,6 +3244,53 @@ if (typeof document !== 'undefined' && Date.now() < Date.UTC(2026, 10, 2, 5, 0, 
     const playing = meow.play();
     if (playing && playing.catch) playing.catch(() => {});
   });
+}
+
+// Christmas (to the end of Dec 28, New York time): arms html.nycos-xmas, which shows the hero string lights and snowfall.
+if (typeof document !== 'undefined' && Date.now() < Date.UTC(2026, 11, 29, 5, 0, 0)) {
+  const root = document.documentElement;
+  root.classList.add('nycos-xmas');
+
+  // Snowfall: soft icy flakes (cream page, so white would vanish) drifting down the home hero only.
+  let cv = null, ctx = null, flakes = [], W = 0, H = 0, lastT = 0, raf = 0;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seed = () => {
+    const n = Math.round(Math.min(72, Math.max(26, W / 20)));
+    flakes = [];
+    for (let i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1.3 + Math.random() * 2.7, v: 16 + Math.random() * 30, a: Math.random() * 6.28, w: 0.4 + Math.random() * 0.8 });
+  };
+  const fit = () => {
+    const r = cv.getBoundingClientRect();
+    const d = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    seed();
+  };
+  const frame = (t) => {
+    raf = 0;
+    const c = document.querySelector('.xm-snow-canvas');
+    if (!c || !root.classList.contains('nycos-xmas') || reduced) return;
+    if (c !== cv) { cv = c; ctx = c.getContext('2d'); fit(); }
+    const r = cv.getBoundingClientRect();
+    if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) fit();
+    const dt = Math.min(0.05, (t - lastT) / 1000 || 0.016); lastT = t;
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.y += f.v * dt; f.a += f.w * dt;
+      const x = f.x + Math.sin(f.a) * 14;
+      if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+      if (f.r > 2.7) {
+        ctx.strokeStyle = 'rgba(86,112,214,0.5)'; ctx.lineWidth = 0.9; ctx.beginPath();
+        for (let k = 0; k < 3; k++) { const an = f.a * 0.3 + k * Math.PI / 3; ctx.moveTo(x - Math.cos(an) * f.r * 1.5, f.y - Math.sin(an) * f.r * 1.5); ctx.lineTo(x + Math.cos(an) * f.r * 1.5, f.y + Math.sin(an) * f.r * 1.5); }
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = 'rgba(120,146,232,0.55)'; ctx.beginPath(); ctx.arc(x, f.y, f.r * 0.8, 0, 6.283); ctx.fill();
+      }
+    }
+    raf = requestAnimationFrame(frame);
+  };
+  setInterval(() => { if (!raf && root.classList.contains('nycos-xmas') && document.querySelector('.xm-snow-canvas')) raf = requestAnimationFrame(frame); }, 400);
 }
 
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -3957,15 +4039,16 @@ const EN = {
   feOpPlayK: 'Program title',
   feOpSynK: 'Synopsis',
   feOpRolesK: 'Main roles',
+  feOpPiecesK: 'Program',
   feOpNights: [
     { when: 'Tue, Nov 24 · 7 PM', kind: 'Beijing Opera Concert 京剧专场', form: 'Classic Jingju scenes, together with a showcase by students of the Youth Troupe.', plays: [
       { tabTitle: 'Capturing and Releasing Cao Cao: Lodging at the Inn', tabAlt: '捉放曹 · 宿店', title: 'Capturing and Releasing Cao Cao: Lodging at the Inn', alt: '捉放曹 · 宿店', tag: 'Selected scenes · 选场', roles: [{ name: 'Chen Gong', role: 'Laosheng (older male role)' }, { name: 'Cao Cao', role: 'Jing (painted-face role)' }], syn: 'Late in the Han dynasty, Cao Cao fails to assassinate the tyrant Dong Zhuo and flees in disguise, only to be captured at Zhongmou. In court he talks the magistrate, Chen Gong, into giving up his post and escaping with him. They stop at Chenggao, where Lü Boshe, an old friend of Cao Cao’s father, welcomes them to his home. Hearing a knife being sharpened, Cao Cao wrongly suspects a plot and kills Lü’s entire household. Appalled by such cruelty to the innocent, Chen Gong leaves a poem beside the sleeping Cao Cao at the inn and walks away alone. The inn scene is almost a solo showcase for Chen Gong. Its famous aria “A Bright Moon” (Yi Lun Ming Yue) puts his singing to the test, much like an aria in Western opera.', synopsis: 'Synopsis coming soon.' },
-      { tabTitle: 'Youth Troupe Dan Class Students', tabAlt: '青年团旦角班学员汇报', title: 'Performance by Students of the Youth Troupe’s Beijing Opera Dan Class', alt: '青年团京剧课程旦角班学员汇报', tag: 'Student showcase', synopsis: 'Program details coming soon.' },
+      { tabTitle: 'Youth Troupe Dan Class Students', tabAlt: '青年团旦角班学员汇报', title: 'Performance by Students of the Youth Troupe’s Beijing Opera Dan Class', alt: '青年团京剧课程旦角班学员汇报', tag: 'Student showcase', pieces: [{ name: 'Mistake at the Flower Field', alt: '《花田错》' }, { name: 'The Unicorn Purse', alt: '《锁麟囊》' }, { name: 'Farewell My Concubine', alt: '《霸王别姬》' }], synopsis: 'Program details coming soon.' },
       { tabTitle: 'The Story of the Black Basin', tabAlt: '乌盆记', title: 'The Story of the Black Basin', alt: '乌盆记', tag: 'Selected scenes · 选场', roles: [{ name: 'Liu Shichang', role: 'Laosheng (older male role)' }, { name: 'Zhang Biegu', role: 'Chou (clown role)' }], syn: 'Northern Song dynasty. The silk merchant Liu Shichang is poisoned by the innkeeper Zhao Da and his wife, who covet his heavy luggage and hide the crime by working his remains into the clay of a black basin. Years later, the old man Zhang Biegu comes to collect a small debt and is given the basin instead. On his way home, Liu’s ghost speaks from inside it and begs for justice. Zhang takes the basin to the judge Bao Zheng, and Zhao Da confesses at the first hearing. This scene follows Liu’s ghost as he tells Zhang his grievance, led by two famous arias: the erhuang yuanban “Old sir, do not be afraid” and the fan erhuang “Before I speak, my cheeks are wet with tears”. Like arias in Western opera, they reveal character and pour out feeling.', synopsis: 'Synopsis coming soon.' }
     ] },
     { when: 'Wed, Nov 25 · 7 PM', kind: 'Kunqu Opera Concert 昆曲专场', form: 'Classic Kunqu scenes, together with a showcase by students of the Youth Troupe.', plays: [
       { tabTitle: 'Yearning for the Secular World', tabAlt: '思凡', title: 'Yearning for the Secular World', alt: '思凡', tag: 'Kunqu excerpt · 折子戏', roles: [{ name: 'Sekong', role: 'Wudan (young female role)' }], syn: 'A young nun, Sekong, cannot bear the loneliness of convent life and longs for a family and a happy home. In the end she tears off her robe and runs down the mountain. The scene, thought to come from a Qing-dynasty play, shows a young woman breaking Buddhist rules in pursuit of happiness. A single performer carries the whole piece, with flowing melodies and demanding, ever-changing movement, and it remains one of the most frequently performed scenes on the Kunqu stage.', synopsis: 'Synopsis coming soon.' },
-      { tabTitle: 'Youth Troupe Students', tabAlt: '青年团学员汇报', title: 'Performance by Students of the Youth Troupe’s Kunqu Opera Class', alt: '青年团昆曲课程学员汇报', tag: 'Student showcase', synopsis: 'Program details coming soon.' },
+      { tabTitle: 'Youth Troupe Students', tabAlt: '青年团学员汇报', title: 'Performance by Students of the Youth Troupe’s Kunqu Opera Class', alt: '青年团昆曲课程学员汇报', tag: 'Student showcase', pieces: [{ name: 'The Peony Pavilion: Wandering in the Garden', alt: '《牡丹亭 · 游园》' }], synopsis: 'Program details coming soon.' },
       { tabTitle: 'Broken Bridge', tabAlt: '断桥', title: 'Broken Bridge', alt: '断桥', tag: 'Kunqu excerpt · 折子戏', roles: [{ name: 'Bai Suzhen', role: 'Dan (female role)' }, { name: 'Xu Xian', role: 'Xiaosheng (young male role)' }, { name: 'Xiaoqing', role: 'Dan (female role)' }], syn: 'From the Legend of the White Snake. Defeated by Fahai’s heavenly soldiers at Golden Mountain Temple, Madam Bai, the White Snake, flees back to West Lake with her sister Xiaoqing. Blaming herself yet unable to forget her husband Xu Xian, she is heartbroken, and her sincerity only exposes his faithlessness. At Broken Bridge, grief brings on sudden labor pains and she cannot go on. Xu Xian arrives carrying Fahai’s golden bowl, and Xiaoqing draws her sword to strike him down, but Madam Bai begs her to stop. Weeping, she tells him of his wrongs, and still takes him home, while Xiaoqing stands by with her hand on her sword, seething.', synopsis: 'Synopsis coming soon.' }
     ] }
   ],
@@ -4013,9 +4096,9 @@ const EN = {
   evFreeCta: 'Reserve a seat',
   evEmptyTitle: 'Nothing on the calendar just yet.', evEmptyBody: 'We’re between seasons and don’t have events scheduled at the moment — our next performances and workshops will be posted here as soon as dates are set. Join the mailing list to hear first.', evEmptyCta: 'Join the mailing list',
   evUp: [
-    { month: 'NOV', day: '24–25', year: '2026', tag: 'Winter Festival · Chinese Opera', title: 'Jingju & Kunqu', cn: '', venue: 'A.R.T./New York Theatres\nJeffrey and Paula Gural Theatre', time: 'Jingju · Tue Nov 24 · 7 PM\nKunqu · Wed Nov 25 · 7 PM', price: '', free: false, soon: true, cta: 'Registration opening soon', posters: [{ src: '/assets/chinese-opera-poster-wide.webp', cap: 'Chinese Opera · Nov 24 & 25' }] },
-    { month: 'NOV', day: '28–29', year: '2026', tag: 'Winter Festival · One Woman Show', title: 'The Chou Speaks Back', redWord: 'Chou', cn: '', venue: 'A.R.T./New York Theatres\nJeffrey and Paula Gural Theatre', time: 'Sat Nov 28 · 7 PM\nSun Nov 29 · 4 PM', price: '', free: false, soon: true, cta: 'Registration opening soon', posters: [{ src: '/assets/chou-speaks-back-poster-wide.webp', cap: 'The Chou Speaks Back · Nov 28 & 29' }] }
-    ], evUpArchived: [
+  ], evUpArchived: [
+    { month: 'NOV', day: '24–25', year: '2026', tag: 'Winter Festival · Chinese Opera', title: 'Jingju & Kunqu', cn: '', venue: 'A.R.T./New York Theatres\nJeffrey and Paula Gural Theatre', time: 'Jingju · Tue Nov 24 · 7 PM\nKunqu · Wed Nov 25 · 7 PM', price: 'Free · registration required', free: true, soon: false, urlKey: 'opera', cta: 'Free registration', posters: [{ src: '/assets/chinese-opera-poster-wide.webp', cap: 'Chinese Opera · Nov 24 & 25' }] },
+    { month: 'NOV', day: '28–29', year: '2026', tag: 'Winter Festival · One Woman Show', title: 'The Chou Speaks Back', redWord: 'Chou', cn: '', venue: 'A.R.T./New York Theatres\nJeffrey and Paula Gural Theatre', time: 'Sat Nov 28 · 7 PM\nSun Nov 29 · 4 PM', price: '', free: false, soon: false, urlKey: 'chou', cta: 'Get tickets', posters: [{ src: '/assets/chou-speaks-back-poster-wide.webp', cap: 'The Chou Speaks Back · Nov 28 & 29' }] },
     { month: 'OCT', day: '18', year: '2026', tag: 'Jingju', title: 'The Fourth Son Visits His Mother', cn: '《四郎探母》', venue: 'Flushing Town Hall, Queens', time: '7:30 PM · Full costume', price: '$25 / $15 members', free: false },
     { month: 'NOV', day: '07', year: '2026', tag: '藝苑卮言 Lecture', title: 'Why the Face Is Painted', cn: '臉譜的道理', venue: 'Columbia University, Kent Hall', time: '6:00 PM · 60 min + Q&A', price: 'Free · Registration required', free: true },
     { month: 'DEC', day: '06', year: '2026', tag: 'Kunqu', title: 'The Peony Pavilion: Wandering in the Garden', cn: '《牡丹亭 · 遊園》', venue: 'Museum of Chinese in America', time: '3:00 PM · Concert dress', price: '$25 / $15 members', free: false },
@@ -4055,6 +4138,33 @@ const EN = {
   evFlickr: 'View more images on Flickr',
   evGallery: 'View event',
   evPast: [
+    {
+      ts: '2026-11-24', img: '/assets/chinese-opera-poster-wide.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: 'Nov 2026', day: 'Tue 24 and Wed 25 November 2026', time: '7:00 PM', place: 'A.R.T./New York Theatres, Manhattan', tag: 'Winter Festival', title: 'Winter Festival: Jingju & Kunqu',
+      cn: '冬季文化交流節：京劇與崑曲', venue: 'A.R.T./New York Theatres', shots: 0, link: '/winter-festival', internal: true, linkLabel: 'Festival page',
+      note: '2026 NYCOS Winter Cultural Exchange Festival: two nights of Chinese opera at A.R.T./New York Theatres, with Jingju on Nov 24 and Kunqu on Nov 25, each night with a showcase by the Youth Troupe.',
+      facts: [
+        { k: 'Date', v: 'Tuesday, 24 November and Wednesday, 25 November 2026, 7:00 PM' },
+        { k: 'Venue', v: 'A.R.T./New York Theatres, Jeffrey and Paula Gural Theatre' },
+        { k: 'Address', v: '502 West 53rd Street, New York, NY 10019' },
+        { k: 'Programme', v: 'Jingju 京劇 (Nov 24) · Kunqu 崑曲 (Nov 25)' },
+        { k: 'Presented by', v: 'NYCOS 紐約梨園社' },
+        { k: 'Supported by', v: 'NYC Department of Cultural Affairs · New York State Council on the Arts · Dr. Shuang Xin Tsao Private Fund' }
+      ]
+    },
+    {
+      ts: '2026-11-28', img: '/assets/chou-speaks-back-poster-wide.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: 'Nov 2026', day: 'Sat 28 and Sun 29 November 2026', time: '7:00 PM · 4:00 PM', place: 'A.R.T./New York Theatres, Manhattan', tag: 'Winter Festival', title: 'The Chou Speaks Back',
+      cn: '《丑角回嘴》', venue: 'A.R.T./New York Theatres', shots: 0, link: '/winter-festival', internal: true, linkLabel: 'Festival page',
+      note: 'A one-woman show by Dii Fu, written, performed and directed by her, with Celeste Lin as codirector, part of the 2026 NYCOS Winter Cultural Exchange Festival.',
+      facts: [
+        { k: 'Date', v: 'Saturday, 28 November, 7:00 PM and Sunday, 29 November 2026, 4:00 PM' },
+        { k: 'Venue', v: 'A.R.T./New York Theatres, Jeffrey and Paula Gural Theatre' },
+        { k: 'Address', v: '502 West 53rd Street, New York, NY 10019' },
+        { k: 'Written, performed and directed by', v: 'Dii Fu' },
+        { k: 'Codirector', v: 'Celeste Lin' },
+        { k: 'Presented by', v: 'NYCOS 紐約梨園社' },
+        { k: 'Supported by', v: 'NYC Department of Cultural Affairs · New York State Council on the Arts · Dr. Shuang Xin Tsao Private Fund' }
+      ]
+    },
     {
       ts: '2023-08-06', img: '/assets/poster-2023-08-06-dan-role-showcase.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: 'Aug 2023', day: 'Sun 6 August 2023', time: '1:00 PM', place: 'Flushing Town Hall, Queens', tag: 'Concert', title: 'Jingju Dan-Role Showcase',
       cn: '紐約梨園社京劇旦角展演專場', venue: 'Flushing Town Hall', shots: 0,
@@ -4948,15 +5058,16 @@ const ZH = {
   feOpPlayK: '劇目名稱',
   feOpSynK: '劇目簡介',
   feOpRolesK: '主要角色',
+  feOpPiecesK: '演出曲目',
   feOpNights: [
     { when: '11月24日（週二）晚上7:00', kind: '京劇專場', form: '京劇經典選段，與青年團學員的匯報演出。', plays: [
       { tabTitle: '捉放曹 · 宿店', tabAlt: 'Capturing and Releasing Cao Cao: Lodging at the Inn', title: '《捉放曹 · 宿店》', alt: 'Capturing and Releasing Cao Cao: Lodging at the Inn', tag: '選場', roles: [{ name: '陳宮', role: '老生' }, { name: '曹操', role: '淨' }], syn: '漢末，曹操刺殺董卓未遂，改裝逃亡，行至中牟縣被擒。公堂之上，曹操以言語說動縣令陳宮，二人棄官同逃。途經成皋，投宿父親故友呂伯奢莊中，曹操聽見磨刀聲，誤以為對方存心加害，竟殺盡呂家老小，焚莊而去。陳宮見他心狠手辣、枉殺無辜，悔恨不已，趁曹操熟睡，留詩一首，獨自離去。《宿店》一折，幾乎是陳宮一人的獨角戲。其中「一輪明月」是著名唱段，極為考驗唱功，堪比西方歌劇中的詠嘆調。', synopsis: '劇目簡介即將公佈。' },
-      { tabTitle: '青年團旦角班學員匯報', tabAlt: 'Youth Troupe Dan Class Students', title: '青年團京劇課程旦角班學員匯報', alt: 'Performance by Students of the Youth Troupe’s Beijing Opera Dan Class', tag: '學員匯報', synopsis: '節目內容即將公佈。' },
+      { tabTitle: '青年團旦角班學員匯報', tabAlt: 'Youth Troupe Dan Class Students', title: '青年團京劇課程旦角班學員匯報', alt: 'Performance by Students of the Youth Troupe’s Beijing Opera Dan Class', tag: '學員匯報', pieces: [{ name: '《花田錯》', alt: 'Mistake at the Flower Field' }, { name: '《鎖麟囊》', alt: 'The Unicorn Purse' }, { name: '《霸王別姬》', alt: 'Farewell My Concubine' }], synopsis: '節目內容即將公佈。' },
       { tabTitle: '烏盆記', tabAlt: 'The Story of the Black Basin', title: '《烏盆記》', alt: 'The Story of the Black Basin', tag: '選場', roles: [{ name: '劉世昌', role: '老生' }, { name: '張別古', role: '丑' }], syn: '北宋年間，綢商劉世昌投宿客店，店主趙大夫婦見其行囊沉重，起了歹心，將他毒死，把屍身混入泥土，團成烏盆。數年後，張別古上門討草鞋錢，趙大不肯給錢，便以烏盆相抵。張別古捧盆回家，盆中忽傳鬼聲，哭訴冤情。他攜盆到包拯處告狀，包公准狀，傳趙大到案，一審即服。此折演劉世昌魂附烏盆後，向張別古訴冤求助。其中二黃原板「老丈不必膽怕驚」與反二黃「未曾開言淚滿腮」是兩段著名唱段，若比作西方歌劇，功能近似詠嘆調，用來刻畫人物、抒發情感。', synopsis: '劇目簡介即將公佈。' }
     ] },
     { when: '11月25日（週三）晚上7:00', kind: '崑曲專場', form: '崑曲經典選段，與青年團學員的匯報演出。', plays: [
       { tabTitle: '思凡', tabAlt: 'Yearning for the Secular World', title: '崑曲折子戲《思凡》', alt: 'Yearning for the Secular World', tag: '折子戲', roles: [{ name: '色空', role: '五旦' }], syn: '年輕的尼姑色空，不甘空門寂苦，嚮往美滿的家庭生活，終於扯破袈裟，逃下山來。此折表現小尼姑衝破佛門戒律、追求幸福生活的思想歷程，富有人民性。全出由一人演到底，旋律優美流暢，身段繁重、姿態多變，是崑曲舞台上常演的劇目之一。', synopsis: '劇目簡介即將公佈。' },
-      { tabTitle: '青年團學員匯報', tabAlt: 'Youth Troupe Students', title: '青年團崑曲課程學員匯報', alt: 'Performance by Students of the Youth Troupe’s Kunqu Opera Class', tag: '學員匯報', synopsis: '節目內容即將公佈。' },
+      { tabTitle: '青年團學員匯報', tabAlt: 'Youth Troupe Students', title: '青年團崑曲課程學員匯報', alt: 'Performance by Students of the Youth Troupe’s Kunqu Opera Class', tag: '學員匯報', pieces: [{ name: '《牡丹亭 · 遊園》', alt: 'The Peony Pavilion: Wandering in the Garden' }], synopsis: '節目內容即將公佈。' },
       { tabTitle: '斷橋', tabAlt: 'Broken Bridge', title: '崑曲折子戲《斷橋》', alt: 'Broken Bridge', tag: '折子戲', roles: [{ name: '白素貞', role: '旦' }, { name: '許仙', role: '小生' }, { name: '小青', role: '旦' }], syn: '出自《白蛇傳》。白氏在金山寺被法海以天兵殺敗，受創後與小青逃回西湖。一路自怨自艾，心中卻仍牽掛許仙，哀傷欲絕，這份真情，更襯出許仙的薄倖。行經斷橋，她憂鬱過度，忽然腹痛欲裂，寸步難行。許仙恰袖藏法海金缽趕到，小青見狀大怒，拔劍欲斬，幸得白氏再三勸阻。白氏且泣且訴，歷數許仙不義，仍令他一同歸去，小青在旁按劍怒目，憤憤不平。', synopsis: '劇目簡介即將公佈。' }
     ] }
   ],
@@ -5004,9 +5115,9 @@ const ZH = {
   evFreeCta: '免費預約',
   evEmptyTitle: '目前尚無排定的活動。', evEmptyBody: '我們正處於休季期間，暫無場次排定，下一季的演出與工作坊確定日期後將公佈於此。歡迎訂閱下方電子報，第一時間收到通知。', evEmptyCta: '訂閱電子報',
   evUp: [
-    { month: '十一月', day: '24–25', year: '2026', tag: '冬季藝術節 · 戲曲', title: '京劇與崑曲', cn: 'Jingju & Kunqu', venue: 'A.R.T./New York Theatres\nJeffrey and Paula Gural Theatre', time: '京劇 · 週二 11/24 晚上7:00\n崑曲 · 週三 11/25 晚上7:00', price: '', free: false, soon: true, cta: '即將開放報名', posters: [{ src: '/assets/chinese-opera-poster-wide.webp', cap: '戲曲 · 11/24、25' }] },
-    { month: '十一月', day: '28–29', year: '2026', tag: '冬季藝術節 · 獨角戲', title: '《丑角回嘴》', redWord: '丑角', cn: 'The Chou Speaks Back', venue: 'A.R.T./New York Theatres\nJeffrey and Paula Gural Theatre', time: '週六 11/28 晚上7:00\n週日 11/29 下午4:00', price: '', free: false, soon: true, cta: '即將開放報名', posters: [{ src: '/assets/chou-speaks-back-poster-wide.webp', cap: '《丑角回嘴》· 11/28、29' }] }
-    ], evUpArchived: [
+  ], evUpArchived: [
+    { month: '十一月', day: '24–25', year: '2026', tag: '冬季藝術節 · 戲曲', title: '京劇與崑曲', cn: 'Jingju & Kunqu', venue: 'A.R.T./New York Theatres\nJeffrey and Paula Gural Theatre', time: '京劇 · 週二 11/24 晚上7:00\n崑曲 · 週三 11/25 晚上7:00', price: '免費 · 需報名', free: true, soon: false, urlKey: 'opera', cta: '免費報名', posters: [{ src: '/assets/chinese-opera-poster-wide.webp', cap: '戲曲 · 11/24、25' }] },
+    { month: '十一月', day: '28–29', year: '2026', tag: '冬季藝術節 · 獨角戲', title: '《丑角回嘴》', redWord: '丑角', cn: 'The Chou Speaks Back', venue: 'A.R.T./New York Theatres\nJeffrey and Paula Gural Theatre', time: '週六 11/28 晚上7:00\n週日 11/29 下午4:00', price: '', free: false, soon: false, urlKey: 'chou', cta: '購票', posters: [{ src: '/assets/chou-speaks-back-poster-wide.webp', cap: '《丑角回嘴》· 11/28、29' }] },
     { month: '十月', day: '18', year: '2026', tag: '京劇', title: '《四郎探母》', cn: 'The Fourth Son Visits His Mother', venue: '法拉盛市政廳', time: '晚上7:30 · 彩唱', price: '$25／會員 $15', free: false },
     { month: '十一月', day: '07', year: '2026', tag: '藝苑卮言講座', title: '臉譜的道理', cn: 'Why the Face Is Painted', venue: '哥倫比亞大學 Kent Hall', time: '晚上6:00 · 60分鐘及問答', price: '免費 · 需報名', free: true },
     { month: '十二月', day: '06', year: '2026', tag: '崑曲', title: '《牡丹亭 · 遊園》', cn: 'The Peony Pavilion', venue: '美國華人博物館', time: '下午3:00 · 清唱', price: '$25／會員 $15', free: false },
@@ -5046,6 +5157,33 @@ const ZH = {
   evFlickr: '於 Flickr 瀏覽更多照片',
   evGallery: '查看活動',
   evPast: [
+    {
+      ts: '2026-11-24', img: '/assets/chinese-opera-poster-wide.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: '2026年11月', day: '2026年11月24、25日（週二、週三）', time: '晚上7:00', place: 'A.R.T./New York Theatres，曼哈頓', tag: '冬季藝術節', title: '冬季藝術節：京劇與崑曲',
+      cn: 'Winter Festival: Jingju & Kunqu', venue: 'A.R.T./New York Theatres', shots: 0, link: '/winter-festival', internal: true, linkLabel: '冬季藝術節頁面',
+      note: '2026紐約梨園社冬季文化交流節：兩晚戲曲演出，11月24日京劇、11月25日崑曲，每晚皆有青年團學員匯報。',
+      facts: [
+        { k: '日期', v: '2026年11月24日（週二）、25日（週三）晚上7時' },
+        { k: '地點', v: 'A.R.T./New York Theatres，Jeffrey and Paula Gural Theatre' },
+        { k: '地址', v: '502 West 53rd Street, New York, NY 10019' },
+        { k: '節目', v: '京劇（11月24日）·崑曲（11月25日）' },
+        { k: '主辦', v: '紐約梨園社' },
+        { k: '支持', v: 'NYC Department of Cultural Affairs·New York State Council on the Arts·Dr. Shuang Xin Tsao Private Fund' }
+      ]
+    },
+    {
+      ts: '2026-11-28', img: '/assets/chou-speaks-back-poster-wide.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: '2026年11月', day: '2026年11月28、29日（週六、週日）', time: '晚上7:00．下午4:00', place: 'A.R.T./New York Theatres，曼哈頓', tag: '冬季藝術節', title: '《丑角回嘴》',
+      cn: 'The Chou Speaks Back', venue: 'A.R.T./New York Theatres', shots: 0, link: '/winter-festival', internal: true, linkLabel: '冬季藝術節頁面',
+      note: 'Dii Fu 編劇、主演並導演的獨角戲，Celeste Lin 任聯合導演，為2026紐約梨園社冬季文化交流節節目。',
+      facts: [
+        { k: '日期', v: '2026年11月28日（週六）晚上7時、29日（週日）下午4時' },
+        { k: '地點', v: 'A.R.T./New York Theatres，Jeffrey and Paula Gural Theatre' },
+        { k: '地址', v: '502 West 53rd Street, New York, NY 10019' },
+        { k: '編劇、主演、導演', v: 'Dii Fu' },
+        { k: '聯合導演', v: 'Celeste Lin' },
+        { k: '主辦', v: '紐約梨園社' },
+        { k: '支持', v: 'NYC Department of Cultural Affairs·New York State Council on the Arts·Dr. Shuang Xin Tsao Private Fund' }
+      ]
+    },
     {
       ts: '2023-08-06', img: '/assets/poster-2023-08-06-dan-role-showcase.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: '2023年8月', day: '2023年8月6日（週日）', time: '下午1:00', place: '法拉盛市政廳', tag: '展演', title: '京劇旦角展演專場',
       cn: '紐約梨園社京劇旦角展演專場', venue: '法拉盛市政廳 Flushing Town Hall', shots: 0,
@@ -6172,6 +6310,8 @@ class Component extends DCLogic {
           hasFacts: true,
           hasGuests: !!(lbRaw.guests && lbRaw.guests.length),
           hasLink: !!lbRaw.link,
+          linkTarget: lbRaw.internal ? '_self' : '_blank',
+          linkClick: (ev) => { if (lbRaw.internal) { if (ev && ev.preventDefault) ev.preventDefault(); this.setState({ lb: null }); this.go('festival'); } },
           hasVideo: !!lbRaw.youtube,
           videoUrl: lbRaw.youtube
         }
@@ -6208,6 +6348,7 @@ class Component extends DCLogic {
         cta: e.cta || (e.free ? t.evFreeCta : t.evTickets),
         hasLink: !e.soon,
         noLink: !!e.soon,
+        url: e.urlKey === 'opera' ? FE_OPERA_TICKETS : e.urlKey === 'chou' ? FE_CHOU_TICKETS : 'https://www.eventbrite.com/o/new-york-chinese-opera-society-8524733325',
         hasCn: !!e.cn,
         venueLines: String(e.venue || '').split('\n').map((t, i) => ({ t, style: i > 0 ? { fontStyle: 'italic' } : {} })),
         posters: (e.posters || []).map(p => ({
@@ -6589,7 +6730,7 @@ class Component extends DCLogic {
           return {
             eyebrow: night.when, head, sub,
             poster: { src, cap, open: (ev) => { if (ev) ev.preventDefault(); this.setState({ posterView: { src, alt: cap } }); } },
-            cur: { ...(plays[idx] || {}), hasSyn: !!(plays[idx] && plays[idx].syn), hasRoles: !!(plays[idx] && plays[idx].roles && plays[idx].roles.length) },
+            cur: { ...(plays[idx] || {}), hasSyn: !!(plays[idx] && plays[idx].syn), hasRoles: !!(plays[idx] && plays[idx].roles && plays[idx].roles.length), hasPieces: !!(plays[idx] && plays[idx].pieces && plays[idx].pieces.length) },
             tabs: plays.map((pl, i) => ({
               title: pl.tabTitle || pl.title, alt: pl.tabAlt || pl.alt,
               sel: i === idx ? 'true' : 'false',
