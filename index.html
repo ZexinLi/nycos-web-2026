@@ -155,7 +155,7 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--accent-primary)
 .nycos-tk-right{background:var(--accent-primary);transition:background 700ms var(--ease-soft)}
 .nycos-tk-right.is-open{background:#242424}
 #kunqu .nycos-tk-right.is-open{background:#2F2C2A}
-/* Christmas: html.nycos-xmas is set by script until the end of Dec 28, 2026 (New York time); the hero string lights, snow and green button only exist then. */
+/* Christmas: html.nycos-xmas is set by script until the end of Jan 15, 2027 (New York time); the hero string lights, snow and green button only exist then. */
 .xm-lights,.xm-snow-canvas{display:none}
 html.nycos-xmas .xm-lights,html.nycos-xmas .xm-snow-canvas{display:block}
 .xm-lights{position:absolute;left:0;right:0;top:0;height:46px;pointer-events:none;z-index:4}
@@ -3250,18 +3250,133 @@ if (typeof document !== 'undefined' && Date.now() < Date.UTC(2026, 10, 2, 5, 0, 
   });
 }
 
-// Christmas (to the end of Dec 28, New York time): arms html.nycos-xmas, which shows the hero string lights and snowfall.
-if (typeof document !== 'undefined' && Date.now() < Date.UTC(2026, 11, 29, 5, 0, 0)) {
+// Christmas (to the end of Jan 15, 2027, New York time): arms html.nycos-xmas, which shows the hero string lights and snowfall.
+if (typeof document !== 'undefined' && Date.now() < Date.UTC(2027, 0, 16, 5, 0, 0)) {
   const root = document.documentElement;
   root.classList.add('nycos-xmas');
 
-  // Snowfall: soft icy flakes (cream page, so white would vanish) drifting down the home hero only.
+  // Snowfall on the home hero. White flakes settle on the
+  // red "See what's on" button and build up into a mound. The pointer pushes flakes aside and sweeps the mound off.
   let cv = null, ctx = null, flakes = [], W = 0, H = 0, lastT = 0, raf = 0;
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const sprite = (size, draw) => {
+    const c = document.createElement('canvas');
+    const d = Math.min(2, window.devicePixelRatio || 1);
+    c.width = c.height = Math.ceil(size * d);
+    const g = c.getContext('2d');
+    g.scale(d, d); g.translate(size / 2, size / 2);
+    draw(g);
+    return c;
+  };
+  // Flakes are plain solid white.
+  const DOT = sprite(16, (g) => {
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, 4.2, 0, 7); g.fill();
+  });
+  const STAR = sprite(20, (g) => {
+    g.lineCap = 'round'; g.strokeStyle = '#fff'; g.lineWidth = 2.6;
+    g.beginPath();
+    for (let k = 0; k < 3; k++) { const an = k * Math.PI / 3; g.moveTo(-Math.cos(an) * 6.5, -Math.sin(an) * 6.5); g.lineTo(Math.cos(an) * 6.5, Math.sin(an) * 6.5); }
+    g.stroke();
+  });
+
+  // The mound: one height per 2px column along the top of the button.
+  const STEP = 2, MAX = 24;
+  let pile = [], limit = [], spill = 0, clumps = [], btn = null;
+  const measure = () => {
+    const b = cv.parentElement.querySelector('a.nycos-snowy');
+    if (!b) return null;
+    const br = b.getBoundingClientRect(), cr = cv.getBoundingClientRect();
+    const x0 = br.left - cr.left - 5, span = br.width + 10, top = br.top - cr.top;
+    const n = Math.round(span / STEP) + 1;
+    if (pile.length !== n) {
+      pile = new Array(n).fill(0);
+      limit = pile.map((_, i) => MAX * Math.min(1, Math.sqrt(Math.min(i, n - 1 - i) * STEP / 24)));
+    }
+    return { x0, span, top, base: top - 3, n };
+  };
+  const chunk = (x, y, vx, vy) => {
+    if (clumps.length < 180) clumps.push({ x, y, vx, vy, r: 1.4 + Math.random() * 2.2, life: 0.9 + Math.random() * 0.7 });
+  };
+  const deposit = (x, amount) => {
+    const mid = Math.round((x - btn.x0) / STEP), reach = 11;
+    for (let i = Math.max(0, mid - reach); i <= Math.min(btn.n - 1, mid + reach); i++) {
+      pile[i] += amount * (0.5 + 0.5 * Math.cos(Math.PI * (i - mid) / reach));
+      if (pile[i] > MAX) { spill += pile[i] - MAX; pile[i] = MAX; }
+    }
+    // A full mound sheds small clumps off its ends.
+    if (spill > 14) {
+      spill = 0;
+      const left = Math.random() < 0.5;
+      for (let k = 0; k < 3; k++) chunk(left ? btn.x0 + 3 : btn.x0 + btn.span - 3, btn.base - 4, (left ? -1 : 1) * (12 + Math.random() * 30), -10 * Math.random());
+    }
+  };
+  // Neighbouring columns share snow, so hits and sweep marks relax into soft rounded shapes.
+  const settle = () => {
+    // Gentle, and it conserves snow: swipe tracks stay for a few seconds. The rounded ends are applied by depth().
+    for (let i = 0; i < pile.length - 1; i++) {
+      const move = (pile[i] - pile[i + 1]) * 0.05;
+      pile[i] -= move; pile[i + 1] += move;
+    }
+  };
+
+  // Pointer: remembered between frames so a fast swipe carves a continuous track.
+  let ptr = null, stroke = null;
+  document.addEventListener('pointermove', (e) => {
+    if (!cv || !cv.isConnected) return;
+    const r = cv.getBoundingClientRect();
+    const next = { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() };
+    const from = ptr && next.t - ptr.t < 90 ? ptr : next;
+    stroke = { x0: stroke ? stroke.x0 : from.x, y0: stroke ? stroke.y0 : from.y, x1: next.x, y1: next.y };
+    ptr = next;
+  }, { passive: true });
+  const sweep = () => {
+    if (!stroke) return;
+    const dx = stroke.x1 - stroke.x0, dy = stroke.y1 - stroke.y0;
+    if (btn) {
+      const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 6));
+      let lifted = 0;
+      for (let s = 0; s <= steps; s++) {
+        const px = stroke.x0 + dx * s / steps, py = stroke.y0 + dy * s / steps;
+        if (py < btn.base - MAX - 14 || py > btn.top + 14) continue;
+        const keep = Math.max(0, btn.base - py);
+        for (let i = Math.max(0, Math.floor((px - 15 - btn.x0) / STEP)); i <= Math.min(btn.n - 1, Math.ceil((px + 15 - btn.x0) / STEP)); i++) {
+          const off = Math.abs(btn.x0 + i * STEP - px) / 15;
+          const to = keep + (pile[i] - keep) * Math.min(1, off * off);
+          if (to < pile[i] - 0.2) {
+            lifted += (pile[i] - to) * STEP;
+            pile[i] = to;
+            if (lifted > 16) { lifted = 0; chunk(btn.x0 + i * STEP, btn.base - to, dx * 2.2 + (Math.random() - 0.5) * 60, -30 - Math.random() * 60); }
+          }
+        }
+      }
+    }
+    for (const f of flakes) {
+      const ox = f.sx - stroke.x1, oy = f.y - stroke.y1, dist = Math.hypot(ox, oy);
+      if (dist > 0.1 && dist < 70) {
+        const push = (1 - dist / 70);
+        f.vx += ox / dist * push * 140 + dx * push * 3;
+        f.vy += oy / dist * push * 140 + dy * push * 3;
+      }
+    }
+    stroke = null;
+  };
+
+  const reset = (f, anywhere) => {
+    f.y = anywhere ? Math.random() * H : -8;
+    // A few flakes are aimed at the button so the mound visibly grows.
+    f.x = f.aimed && btn ? btn.x0 + Math.random() * btn.span : Math.random() * W;
+    // Don't start an aimed flake under the button.
+    if (f.aimed && btn && f.y > btn.base - MAX - 10) f.y = Math.random() * Math.max(1, btn.base - MAX - 10);
+    f.vx = 0; f.vy = 0; f.sx = f.x;
+    return f;
+  };
   const seed = () => {
     const n = Math.round(Math.min(72, Math.max(26, W / 20)));
     flakes = [];
-    for (let i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1.3 + Math.random() * 2.7, v: 16 + Math.random() * 30, a: Math.random() * 6.28, w: 0.4 + Math.random() * 0.8 });
+    for (let i = 0; i < n + 12; i++) {
+      flakes.push(reset({ aimed: i >= n, r: 1.6 + Math.random() * 2.6, v: 18 + Math.random() * 30, a: Math.random() * 6.28, w: 0.4 + Math.random() * 0.8 }, true));
+    }
   };
   const fit = () => {
     const r = cv.getBoundingClientRect();
@@ -3269,8 +3384,26 @@ if (typeof document !== 'undefined' && Date.now() < Date.UTC(2026, 11, 29, 5, 0,
     W = r.width; H = r.height;
     cv.width = Math.round(W * d); cv.height = Math.round(H * d);
     ctx.setTransform(d, 0, 0, d, 0, 0);
+    btn = measure();
     seed();
   };
+
+  const drawPile = () => {
+    if (!btn) return;
+    const depth = (i) => Math.min(pile[i], limit[i]);
+    const at = (i) => [btn.x0 + i * STEP, btn.base - depth(i)];
+    ctx.beginPath();
+    ctx.moveTo(btn.x0, btn.base);
+    for (let i = 0; i < btn.n - 4; i += 4) {
+      const [ax, ay] = at(i), [bx, by] = at(i + 4);
+      ctx.quadraticCurveTo(ax, ay, (ax + bx) / 2, (ay + by) / 2);
+    }
+    ctx.lineTo(btn.x0 + (btn.n - 1) * STEP, btn.base);
+    ctx.closePath();
+    ctx.fillStyle = '#fdfeff';
+    ctx.fill();
+  };
+
   const frame = (t) => {
     raf = 0;
     const c = document.querySelector('.xm-snow-canvas');
@@ -3278,19 +3411,42 @@ if (typeof document !== 'undefined' && Date.now() < Date.UTC(2026, 11, 29, 5, 0,
     if (c !== cv) { cv = c; ctx = c.getContext('2d'); fit(); }
     const r = cv.getBoundingClientRect();
     if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) fit();
+    btn = measure();
     const dt = Math.min(0.05, (t - lastT) / 1000 || 0.016); lastT = t;
     ctx.clearRect(0, 0, W, H);
+    sweep();
+    const damp = Math.pow(0.04, dt);
     for (const f of flakes) {
-      f.y += f.v * dt; f.a += f.w * dt;
-      const x = f.x + Math.sin(f.a) * 14;
-      if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
-      if (f.r > 2.7) {
-        ctx.strokeStyle = 'rgba(86,112,214,0.5)'; ctx.lineWidth = 0.9; ctx.beginPath();
-        for (let k = 0; k < 3; k++) { const an = f.a * 0.3 + k * Math.PI / 3; ctx.moveTo(x - Math.cos(an) * f.r * 1.5, f.y - Math.sin(an) * f.r * 1.5); ctx.lineTo(x + Math.cos(an) * f.r * 1.5, f.y + Math.sin(an) * f.r * 1.5); }
-        ctx.stroke();
-      } else {
-        ctx.fillStyle = 'rgba(120,146,232,0.55)'; ctx.beginPath(); ctx.arc(x, f.y, f.r * 0.8, 0, 6.283); ctx.fill();
+      const py = f.y;
+      f.a += f.w * dt;
+      f.x += f.vx * dt;
+      f.y += (f.v + f.vy) * dt;
+      f.vx *= damp; f.vy *= damp;
+      f.sx = f.x + Math.sin(f.a) * 14;
+      if (btn && f.sx > btn.x0 + 2 && f.sx < btn.x0 + btn.span - 2) {
+        const col = Math.round((f.sx - btn.x0) / STEP);
+        const surface = btn.base - Math.min(pile[col], limit[col]) - 3;
+        if (py <= surface && f.y >= surface) { deposit(f.sx, 2.2 + f.r); reset(f); continue; }
       }
+      if (f.y > H + 8 || f.y < -40) reset(f);
+      if (f.r > 2.9) {
+        const s = f.r * 3.6;
+        ctx.save(); ctx.translate(f.sx, f.y); ctx.rotate(f.a * 0.3); ctx.drawImage(STAR, -s / 2, -s / 2, s, s); ctx.restore();
+      } else {
+        const s = f.r * 3.7;
+        ctx.drawImage(DOT, f.sx - s / 2, f.y - s / 2, s, s);
+      }
+    }
+    settle();
+    drawPile();
+    for (let i = clumps.length - 1; i >= 0; i--) {
+      const k = clumps[i];
+      k.vy += 520 * dt; k.x += k.vx * dt; k.y += k.vy * dt; k.life -= dt;
+      if (k.life <= 0 || k.y > H + 8) { clumps.splice(i, 1); continue; }
+      const s = k.r * 3.7;
+      ctx.globalAlpha = Math.min(1, k.life * 2);
+      ctx.drawImage(DOT, k.x - s / 2, k.y - s / 2, s, s);
+      ctx.globalAlpha = 1;
     }
     raf = requestAnimationFrame(frame);
   };
