@@ -1084,15 +1084,17 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </div>
 <button type="button" onClick="{{ goEvents }}" style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-accent);text-decoration:none;background:none;border:none;border-bottom:1px solid var(--border-strong);margin:0;padding:0 0 2px;cursor:pointer;transition:border-bottom-color 160ms var(--ease-out);" style-hover="border-bottom-color:var(--text-accent)">{{ t.viewAll }} →</button>
 </div>
-<div class="nycos-grid-collapse" style="display:grid;grid-template-columns:1fr 1fr;gap:40px">
-<sc-for list="{{ t.events }}" as="e" hint-placeholder-count="2">
+<div class="nycos-grid-collapse" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px">
+<sc-for list="{{ t.events }}" as="e" hint-placeholder-count="3">
 <button type="button" onClick="{{ goEvents }}" style="display:flex;flex-direction:column;gap:14px;cursor:pointer;background:none;border:none;margin:0;padding:0;text-align:left;font:inherit;color:inherit;width:100%">
-<div style="position:relative;aspect-ratio:4/5;border-radius:var(--radius-sm);overflow:hidden;background:var(--color-ink-deep)">
+<div style="position:relative;aspect-ratio:2/3;border-radius:var(--radius-sm);overflow:hidden;background:var(--color-ink-deep)">
 <img src="{{ e.img }}" alt="{{ e.title }}" style="width:100%;height:100%;object-fit:cover;object-position:top center" loading="lazy">
-<span style="position:absolute;top:14px;left:14px;font-family:var(--font-mono);font-size:9px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:#fff;background:var(--accent-primary);padding:5px 10px;border-radius:var(--radius-pill)">{{ e.tag }}</span>
 </div>
 <div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="font-family:var(--font-mono);font-size:9px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:#fff;background:var(--accent-primary);padding:5px 10px;border-radius:var(--radius-pill)">{{ e.tag }}</span>
 <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-tertiary)">{{ e.date }}</span>
+</div>
 <h3 style="font-family:var(--font-display);font-weight:400;font-size:22px;letter-spacing:-0.03em;color:var(--text-primary);margin:0;text-wrap:pretty">{{ e.title }}</h3>
 <span style="font-size:13.5px;color:var(--text-secondary)">{{ e.venue }}</span>
 <span style="font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--text-accent);border-bottom:1px solid currentColor;align-self:flex-start;margin-top:4px">{{ t.tickets }} →</span>
@@ -3812,6 +3814,7 @@ const EN = {
   viewAll: 'All events',
   tickets: 'View event',
   events: [
+    { img: '/assets/chinese-opera-poster.webp', tag: 'Winter Festival', date: 'Nov 2026', title: 'Winter Cultural Exchange Festival', venue: 'A.R.T./New York Theatres, Manhattan' },
     { img: '/assets/poster-2026-spring-concert.webp', tag: 'Concert', date: 'Feb 2026', title: '2026 Spring Concert of Chinese Opera', venue: 'Flushing Town Hall, Queens' },
     { img: '/uploads/lingke-poster.webp', tag: 'Concert', date: 'Mar 2025', title: 'Youth Troupe Chinese Opera Concert', venue: 'Florence Gould Theater, Manhattan' }
   ],
@@ -4830,6 +4833,7 @@ const ZH = {
   viewAll: '全部活動',
   tickets: '查看活動',
   events: [
+    { img: '/assets/chinese-opera-poster.webp', tag: '冬季藝術節', date: '2026年11月', title: '冬季文化交流節：京劇與崑曲', venue: 'A.R.T./New York Theatres · 曼哈頓' },
     { img: '/assets/poster-2026-spring-concert.webp', tag: '公演', date: '2026年2月', title: '春季師生專場演出', venue: '法拉盛市政廳' },
     { img: '/uploads/lingke-poster.webp', tag: '公演', date: '2025年3月', title: '青年團京劇崑曲展演專場', venue: 'Florence Gould Theater · 曼哈頓' }
   ],
