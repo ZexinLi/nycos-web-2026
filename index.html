@@ -697,6 +697,11 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 @media (min-width:641px) and (max-width:1000px){
   .nycos-hero-card{--hp:40px}
 }
+/* Class page titles are long: scale them with the window so they stay on two lines. */
+@media (min-width:1001px){
+  .nycos-op-hero-card h1,.nycos-br-hero-card h1,.nycos-wk-hero-card h1{font-size:min(60px,4.2vw) !important}
+}
+.nycos-hero-sidefig.nycos-wk-hero-fig{object-position:center top !important}
 /* Events figure is a wide cutout whose left ~46% is thin trailing ribbon and spear; its body is the
    right 54%. The body is centred in the free space between the text column and the card's right edge,
    so the room on either side of the dancer matches (at least 48px each), rather
@@ -822,42 +827,9 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
      much better and still leaves the custom-amount tile full width alone
      on its own second row. */
   .nycos-d-amounts{grid-template-columns:repeat(3,1fr) !important}
-  /* Opera/Brush/Workshops hero: the side-figure image is sized as a % of
-     the section's own height, which is itself a large fixed padding-bottom
-     (144–280px, calibrated on desktop to let the figure bleed cleanly past
-     the section edge) plus a 184px top padding for header clearance. Both
-     are desktop-scaled gaps that just leave dead space once the figure
-     itself is dropped below — simplest mobile treatment is to hide the
-     decorative figure outright and let the text sit in a normal-sized
-     hero instead of chasing an image that has nowhere non-overlapping
-     left to go. */
-  .nycos-cream-hero{margin-top:0 !important;padding:32px 16px 40px !important}
-  .nycos-hero-side-fig{
-    display:none !important;
-  }
-  /* Opera page only: the "Professional Training Pathway" card is pulled up
-     with a fixed -180px margin to counteract the hero's desktop-only extra
-     padding-bottom (280px, for the tall bled figure). That padding just got
-     trimmed to 40px above for mobile, so the same fixed pull-up now drags
-     the dark card up over the hero's own text instead of just closing a gap. */
-  .nycos-pathway-pullup{margin-top:0 !important}
-  /* Opera hero specifically: unlike Brush/Workshops, bring the figure back
-     on mobile instead of hiding it, matching the treatment already given to
-     the Events/Contact/About/Membership hero figures — shrink it to a fixed
-     height, anchor it bottom-right of the (now shorter) card, and reserve
-     enough padding-bottom to clear the text above it. Selectors are
-     doubled-up (both classes) so they out-specificity the general
-     .nycos-cream-hero / .nycos-hero-side-fig rules above regardless of
-     source order. */
-  .nycos-cream-hero.nycos-op-hero-card{padding-bottom:260px !important}
-  .nycos-hero-side-fig.nycos-op-hero-fig{
-    display:block !important;
-    top:auto !important;
-    bottom:0 !important;
-    right:5% !important;
-    height:240px !important;
-    max-width:65% !important;
-  }
+  /* Class page heroes: the figure sits in the card's bottom-right corner, under the text. */
+  .nycos-op-hero-card,.nycos-br-hero-card,.nycos-wk-hero-card{padding-bottom:276px !important}
+  .nycos-op-hero-fig,.nycos-br-hero-fig,.nycos-wk-hero-fig{right:5% !important;height:250px !important;max-width:80% !important}
 }
 
 
@@ -1226,28 +1198,32 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 <main data-screen-label="Class page">
 
 <sc-if value="{{ isOpera }}" hint-placeholder-val="{{ false }}">
-<section class="nycos-cream-hero nycos-op-hero-card" style="margin-top:-88px;background:var(--surface-page);padding:184px 32px 280px;position:relative;overflow:hidden">
-<img class="nycos-hero-side-fig nycos-op-hero-fig" src="/assets/opera-class-hero-warrior-figure.webp" alt="" style="position:absolute;right:4%;top:104px;height:86%;width:auto;max-width:52%;object-fit:cover;object-position:top center;-webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 74%);mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 74%)">
-<div style="position:relative;max-width:1200px;margin:0 auto;padding:0 32px;display:flex;flex-direction:column;gap:18px">
-<span style="font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:var(--text-accent)">{{ page.eyebrow }}</span>
-<h1 class="nycos-hero-h1" style="font-family:var(--font-display);font-weight:400;font-size:64px;line-height:1.04;letter-spacing:-0.08em;color:var(--color-blue);margin:0;max-width:700px;text-wrap:pretty;white-space:pre-line">{{ page.title }}</h1>
+<section class="nycos-hero-outer" style="margin-top:-88px;background:var(--surface-page);padding:145px 40px 40px;position:relative">
+<div class="nycos-hero-card nycos-op-hero-card" style="--tw:700px;margin:0;position:relative;background:var(--color-blue);border-radius:24px;padding:72px 64px;overflow:visible">
+<img class="nycos-hero-sidefig nycos-op-hero-fig" src="/assets/opera-class-hero-warrior-figure.webp" alt="" style="position:absolute;right:6%;bottom:0;height:116%;width:auto;object-fit:contain">
+<div style="position:relative;max-width:1200px;margin:0 auto;padding:0;display:flex;flex-direction:column;gap:18px">
+<span style="font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:var(--color-gold-soft)">{{ page.eyebrow }}</span>
+<h1 class="nycos-hero-h1 nycos-hero-t" style="font-family:var(--font-display);font-weight:400;font-size:64px;line-height:1.04;letter-spacing:-0.08em;color:var(--color-paper);margin:0;max-width:700px;text-wrap:pretty;white-space:pre-line">{{ page.title }}</h1>
 <sc-if value="{{ page.titleAlt }}" hint-placeholder-val="{{ false }}">
-<span style="font-family:var(--font-cjk-serif);font-size:22px;color:rgba(0,51,160,0.72);line-height:1.3">{{ page.titleAlt }}</span>
+<span class="nycos-hero-t" style="font-family:var(--font-cjk-serif);font-size:22px;color:rgba(247,244,238,0.78);line-height:1.3">{{ page.titleAlt }}</span>
 </sc-if>
-<p style="font-size:16.5px;line-height:1.7;color:rgba(0,51,160,0.72);margin:0;max-width:640px;text-wrap:pretty">{{ page.intro }}</p>
+<p class="nycos-hero-t" style="font-size:16.5px;line-height:1.7;color:rgba(247,244,238,0.78);margin:0;max-width:560px;text-wrap:pretty">{{ page.intro }}</p>
+</div>
 </div>
 </section>
 </sc-if>
 <sc-if value="{{ isBrush }}" hint-placeholder-val="{{ false }}">
-<section class="nycos-cream-hero" style="margin-top:-88px;background:var(--surface-page);padding:184px 32px 80px;position:relative;overflow:hidden">
-<img class="nycos-hero-side-fig" src="/assets/class-hero-brush-tip.webp" alt="" style="position:absolute;right:6%;top:110px;height:98%;width:auto;max-width:50%;object-fit:cover;object-position:top center;-webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 78%);mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 78%)">
-<div style="position:relative;max-width:1200px;margin:0 auto;padding:0 32px;display:flex;flex-direction:column;gap:18px">
-<span style="font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:var(--text-accent)">{{ page.eyebrow }}</span>
-<h1 class="nycos-hero-h1" style="font-family:var(--font-display);font-weight:400;font-size:64px;line-height:1.04;letter-spacing:-0.08em;color:var(--color-blue);margin:0;max-width:700px;text-wrap:pretty">{{ page.title }}</h1>
+<section class="nycos-hero-outer" style="margin-top:-88px;background:var(--surface-page);padding:145px 40px 40px;position:relative">
+<div class="nycos-hero-card nycos-br-hero-card" style="--tw:700px;margin:0;position:relative;background:var(--color-blue);border-radius:24px;padding:72px 64px;overflow:visible">
+<img class="nycos-hero-sidefig nycos-br-hero-fig" src="/assets/class-hero-brush-tip.webp" alt="" style="position:absolute;right:6%;bottom:0;height:116%;width:auto;object-fit:contain">
+<div style="position:relative;max-width:1200px;margin:0 auto;padding:0;display:flex;flex-direction:column;gap:18px">
+<span style="font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:var(--color-gold-soft)">{{ page.eyebrow }}</span>
+<h1 class="nycos-hero-h1 nycos-hero-t" style="font-family:var(--font-display);font-weight:400;font-size:64px;line-height:1.04;letter-spacing:-0.08em;color:var(--color-paper);margin:0;max-width:700px;text-wrap:pretty;white-space:pre-line">{{ page.title }}</h1>
 <sc-if value="{{ page.titleAlt }}" hint-placeholder-val="{{ false }}">
-<span style="font-family:var(--font-cjk-serif);font-size:22px;color:rgba(0,51,160,0.72);line-height:1.3">{{ page.titleAlt }}</span>
+<span class="nycos-hero-t" style="font-family:var(--font-cjk-serif);font-size:22px;color:rgba(247,244,238,0.78);line-height:1.3">{{ page.titleAlt }}</span>
 </sc-if>
-<p style="font-size:16.5px;line-height:1.7;color:rgba(0,51,160,0.72);margin:0;max-width:640px;text-wrap:pretty">{{ page.intro }}</p>
+<p class="nycos-hero-t" style="font-size:16.5px;line-height:1.7;color:rgba(247,244,238,0.78);margin:0;max-width:560px;text-wrap:pretty">{{ page.intro }}</p>
+</div>
 </div>
 </section>
 </sc-if>
@@ -1264,7 +1240,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </sc-if>
 
 <sc-if value="{{ isPathwayView }}" hint-placeholder-val="{{ false }}">
-<section class="nycos-pathway-pullup" style="max-width:1200px;margin:-180px auto 0;position:relative;padding:48px 32px 0">
+<section style="max-width:1200px;margin:0 auto;position:relative;padding:24px 32px 0">
 <div style="background:var(--surface-inverse);padding:48px 40px;border-radius:24px;display:flex;flex-direction:column;gap:10px;margin-bottom:56px">
 <span style="font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--color-gold-soft)">{{ t.opPathway.eyebrow }}</span>
 <h2 style="font-family:var(--font-display);font-weight:400;font-size:32px;letter-spacing:-0.08em;color:var(--color-paper);margin:0;text-wrap:pretty">{{ t.opPathway.title }}</h2>
@@ -1704,7 +1680,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 
 <section class="nycos-hero-outer" style="margin-top:-88px;background:var(--surface-page);padding:145px 40px 40px;position:relative">
 <div class="nycos-hero-card nycos-ab-hero-card" style="--tw:640px;margin:0;position:relative;background:var(--color-blue);border-radius:24px;padding:72px 64px;overflow:visible">
-<img class="nycos-hero-sidefig nycos-ab-hero-fig" src="/assets/about-hero-blue-card-figures.webp" alt="" style="position:absolute;right:7%;bottom:-40px;height:115%;width:auto;max-width:34%;object-fit:contain;object-position:bottom center">
+<img class="nycos-hero-sidefig nycos-ab-hero-fig" src="/assets/about-hero-blue-card-figures.webp" alt="" style="position:absolute;right:7%;bottom:-40px;height:126%;width:auto;max-width:34%;object-fit:contain;object-position:bottom center">
 <div style="position:relative;max-width:1200px;margin:0 auto;padding:0;display:flex;flex-direction:column;gap:18px">
 <span style="font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:var(--color-gold-soft)">{{ t.abEyebrow }}</span>
 <h1 class="nycos-hero-h1 nycos-hero-t" style="font-family:var(--font-display);font-weight:400;font-size:64px;line-height:1.04;letter-spacing:-0.08em;color:var(--color-paper);margin:0;max-width:640px;text-wrap:pretty">{{ t.abTitle }}</h1>
@@ -1803,12 +1779,14 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 <sc-if value="{{ isWorkshops }}" hint-placeholder-val="{{ false }}">
 <main data-screen-label="Workshops">
 
-<section class="nycos-cream-hero" style="margin-top:-88px;background:var(--surface-page);padding:184px 32px 144px;position:relative;overflow:hidden">
-<img class="nycos-hero-side-fig" src="/assets/workshops-hero-side-figure.webp" alt="" style="position:absolute;right:4%;top:90px;height:127%;width:auto;max-width:100%;object-fit:cover;object-position:top center;-webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 28%, rgba(0,0,0,0) 62%);mask-image:linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 28%, rgba(0,0,0,0) 62%)">
-<div style="position:relative;max-width:1200px;margin:0 auto;padding:0 32px;display:flex;flex-direction:column;gap:18px">
-<span style="font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:var(--text-accent)">{{ t.wkEyebrow }}</span>
-<h1 class="nycos-hero-h1" style="font-family:var(--font-display);font-weight:400;font-size:64px;line-height:1.04;letter-spacing:-0.08em;color:var(--color-blue);margin:0;max-width:620px;text-wrap:pretty">{{ t.wkTitle }}</h1>
-<p style="font-size:16.5px;line-height:1.7;color:rgba(0,51,160,0.72);margin:0;max-width:560px;text-wrap:pretty">{{ t.wkIntro }}</p>
+<section class="nycos-hero-outer" style="margin-top:-88px;background:var(--surface-page);padding:145px 40px 40px;position:relative">
+<div class="nycos-hero-card nycos-wk-hero-card" style="--tw:700px;margin:0;position:relative;background:var(--color-blue);border-radius:24px;padding:72px 64px;overflow:visible">
+<img class="nycos-hero-sidefig nycos-wk-hero-fig" src="/assets/workshops-hero-side-figure.webp" alt="" style="position:absolute;right:6%;bottom:0;height:128%;width:auto;aspect-ratio:3/4;object-fit:cover">
+<div style="position:relative;max-width:1200px;margin:0 auto;padding:0;display:flex;flex-direction:column;gap:18px">
+<span style="font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:var(--color-gold-soft)">{{ t.wkEyebrow }}</span>
+<h1 class="nycos-hero-h1 nycos-hero-t" style="font-family:var(--font-display);font-weight:400;font-size:64px;line-height:1.04;letter-spacing:-0.08em;color:var(--color-paper);margin:0;max-width:700px;text-wrap:pretty">{{ t.wkTitle }}</h1>
+<p class="nycos-hero-t" style="font-size:16.5px;line-height:1.7;color:rgba(247,244,238,0.78);margin:0;max-width:560px;text-wrap:pretty">{{ t.wkIntro }}</p>
+</div>
 </div>
 </section>
 
@@ -3908,7 +3886,6 @@ const EN = {
     { title: 'About', items: [
       { label: 'The Art Form', to: 'guide' },
       { label: 'Our Story', to: 'about' },
-      { label: 'Instructors', to: 'brush' },
       { label: 'Youth Troupe', to: 'youth' }
     ] },
     { title: 'Support', items: [
@@ -4927,7 +4904,6 @@ const ZH = {
     { title: '關於', items: [
       { label: '認識這門藝術', to: 'guide' },
       { label: '本社簡介', to: 'about' },
-      { label: '師資', to: 'brush' },
       { label: '青年團', to: 'youth' }
     ] },
     { title: '支持我們', items: [
@@ -5033,7 +5009,7 @@ const ZH = {
     { id: 'workshops', label: '文化工作坊', img: '/assets/workshops-tabling-outreach.webp', count: '預約邀請', body: '示範講解、校園推廣與節慶演出，我們把這門藝術帶到您面前。', cta: '查看工作坊', tint: 'var(--surface-tint-periwinkle)' }
   ],
   opEyebrow: '課程 · 戲曲',
-  opTitle: '京劇與崑曲：老生、旦角、經典折子',
+  opTitle: '京劇與崑曲：\n老生、旦角、經典折子',
   opIntro: '京劇老生與旦角基礎課程，以及崑曲唱腔、唸白與身段的入門功夫。各行當均有一對一課程，須經任課教師面試及批准。新學員可免費旁聽一次，優秀學員將有機會參與青年團年度公演。',
   opFacts: [{ k: '團體班', v: '六門' }, { k: '一對一', v: '三門' }, { k: '一期長度', v: '每學期課表為準' }, { k: '上課地點', v: '120 Broadway' }],
   opNotesLabel: '課程說明',
@@ -5047,7 +5023,7 @@ const ZH = {
   opEnquireLabel: '報名諮詢',
   opPathway: {
     eyebrow: '系統化教學體系',
-    title: 'Professional Training Pathway',
+    title: '專業進階培訓',
     subtitle: '由紐約地區京劇崑曲名家名票聯合執教',
     intro: '青年團的課程循序漸進，依學員的程度分階段教學，提供扎實的戲曲訓練。',
     peking: {
@@ -5087,7 +5063,7 @@ const ZH = {
     contactLabel: '聯絡方式'
   },
   brEyebrow: '課程 · 書法與國畫',
-  brTitle: '傳承中華書畫藝術 · 感受筆墨之美',
+  brTitle: '傳承中華書畫藝術\n感受筆墨之美',
   brTitleAlt: 'Discover the Beauty of Traditional Chinese Painting & Calligraphy',
   brIntro: '四門案前的課程：三門書法、一門國畫，其中一門全程線上授課。以「染毫書房」為名開課，授課老師皆為參展書畫家，並在美洲的中華書法學會中擔任職務。不限年齡與程度。',
   brFacts: [{ k: '課程', v: '四門' }, { k: '授課老師', v: '四位' }, { k: '年齡', v: '不限' }],
