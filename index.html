@@ -283,7 +283,6 @@ html[lang^="zh"] .nycos-hero-pumpkin{right:-14px;top:-2px}
 .nycos-cal-mon,.nycos-cal-dowm{display:none}
 .nycos-cal-cell.is-empty{padding:14px 10px 18px;background:repeating-linear-gradient(135deg,rgba(20,20,32,0.025) 0 6px,transparent 6px 12px)}
 .nycos-cal-cell.is-empty .nycos-cal-num{color:var(--text-tertiary);opacity:.55}
-.nycos-cal-cell.is-event{box-shadow:inset 0 2px 0 var(--accent-primary)}
 a.nycos-cal-cell.is-event:hover,a.nycos-cal-cell.is-event:focus-visible{background:#EFEDE5}
 .nycos-cal-poster{display:flex;justify-content:center;padding:6px 0 4px}
 .nycos-cal-img{display:block;width:96px;height:144px;object-fit:cover;border:1px solid var(--border-subtle);border-radius:4px;transform:rotate(var(--tilt,-4deg));transition:transform 360ms var(--ease-out)}
@@ -330,7 +329,7 @@ a.nycos-cal-cell:hover .nycos-cal-go,a.nycos-cal-cell:focus-visible .nycos-cal-g
 @media (max-width:900px){
   .nycos-cal-grid{display:flex !important;flex-direction:column}
   .nycos-cal-dow,.nycos-cal-band,.nycos-cal-gap,.nycos-cal-cell.is-empty{display:none}
-  .nycos-cal-cell.is-event{flex-direction:row;align-items:center;gap:18px;min-height:0;padding:18px 16px;border-right:none;border-bottom:1px solid var(--border-subtle);box-shadow:inset 3px 0 0 var(--accent-primary)}
+  .nycos-cal-cell.is-event{flex-direction:row;align-items:center;gap:18px;min-height:0;padding:18px 16px;border-right:none;border-bottom:1px solid var(--border-subtle)}
   .nycos-cal-cell.is-event.is-last{border-bottom:none}
   .nycos-cal-date{flex-direction:column;align-items:flex-start;gap:2px;width:52px;flex:0 0 auto}
   .nycos-cal-mon{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-accent)}
@@ -383,6 +382,12 @@ a.nycos-cal-cell:hover .nycos-cal-go,a.nycos-cal-cell:focus-visible .nycos-cal-g
 .nycos-sp-tsao{width:150px}
 /* Same-size stand-in for an event whose poster isn't ready yet, so a row with and
    a row without a poster stay the same height and weight. */
+/* About page mission band: audience photo under a dark wash so the white text stays readable. */
+.nycos-mission-photo{padding:128px 32px;background:linear-gradient(rgba(18,13,15,0.76),rgba(18,13,15,0.76)),url("/assets/about-mission-lecture.jpg") center 38%/cover no-repeat #141016}
+@media (max-width:760px){.nycos-mission-photo{padding:88px 24px}}
+/* Soft red wash over event thumbnails, strongest at the bottom. Labels stay above it. */
+.nycos-ev-thumb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,color-mix(in srgb,var(--color-opera-red) 26%,transparent) 0%,color-mix(in srgb,var(--color-opera-red) 9%,transparent) 40%,transparent 70%)}
+.nycos-ev-thumb>span,.nycos-ev-thumb>div{z-index:1}
 .nycos-ev-poster-ph{aspect-ratio:16/9;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;border:1px dashed var(--border-strong);border-radius:var(--radius-sm);background:repeating-linear-gradient(135deg,var(--surface-page-alt) 0 10px,transparent 10px 20px)}
 .nycos-ev-poster-ph span{font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-tertiary);line-height:1.6;background:var(--surface-page);padding:4px 8px}
 
@@ -702,6 +707,37 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
   .nycos-op-hero-card h1,.nycos-br-hero-card h1,.nycos-wk-hero-card h1{font-size:min(60px,4.2vw) !important}
 }
 .nycos-hero-sidefig.nycos-wk-hero-fig{object-position:center top !important}
+/* Youth Troupe activities: one photo card, four tabs. */
+.nycos-yt-card{position:relative;overflow:hidden;border-radius:24px;background:#141016;min-height:580px;display:flex}
+.nycos-yt-photo{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;transition:opacity 500ms var(--ease-out)}
+/* Training and Performing photos: keep the subject clear of the text by starting them a third of the way across, with a faded edge. */
+.nycos-yt-photo[data-shot="02"],.nycos-yt-photo[data-shot="03"]{left:30%;background-position:20% 30% !important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
+.nycos-yt-photo[data-shot="03"]{background-position:50% 30% !important}
+/* Lectures photo: shown whole on the right so the screen and both speakers stay in. Its black surround blends into the card. */
+.nycos-yt-photo[data-shot="04"]{left:34%;background-size:contain !important;background-position:100% 50% !important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
+.nycos-yt-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,13,15,0.95) 0%,rgba(18,13,15,0.85) 36%,rgba(18,13,15,0.3) 66%,rgba(18,13,15,0.05) 100%)}
+.nycos-yt-content{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:28px;padding:76px 64px 56px;max-width:660px}
+.nycos-yt-tabs{display:flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,0.22)}
+.nycos-yt-tab{font:600 13.5px/1 var(--font-body);color:#fff;background:transparent;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;transition:background 160ms var(--ease-out),transform var(--press-out) var(--ease-press-out)}
+.nycos-yt-tab:hover{background:rgba(255,255,255,0.14)}
+.nycos-yt-tab[aria-pressed="true"]{background:#17171C}
+.nycos-yt-tab:active,.nycos-yt-cta:active{transform:scale(0.97)}
+.nycos-yt-tab:focus-visible,.nycos-yt-cta:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.nycos-yt-title{font-family:var(--font-display);font-weight:400;font-size:50px;line-height:1.06;letter-spacing:-0.07em;color:#fff;margin:0;text-wrap:balance}
+.nycos-yt-cta{font:600 14.5px/1 var(--font-body);color:#fff;background:var(--accent-primary);border-radius:999px;padding:18px 30px;text-decoration:none;transition:background 160ms var(--ease-out),transform var(--press-out) var(--ease-press-out)}
+.nycos-yt-cta:hover{background:var(--accent-primary-hover);color:#fff}
+@media (max-width:760px){
+  .nycos-yt-card{min-height:706px}
+  .nycos-yt-photo[data-shot="02"],.nycos-yt-photo[data-shot="03"]{left:0;background-position:32% 0 !important;-webkit-mask-image:none;mask-image:none}
+  .nycos-yt-photo[data-shot="03"]{background-size:auto 45% !important;background-position:90% 0 !important;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 45%);mask-image:linear-gradient(180deg,#000 30%,transparent 45%)}
+  .nycos-yt-photo[data-shot="04"]{left:0;background-size:125% auto !important;background-position:50% 0 !important;-webkit-mask-image:none;mask-image:none}
+  .nycos-yt-shade{background:linear-gradient(0deg,rgba(18,13,15,0.96) 0%,rgba(18,13,15,0.86) 62%,rgba(18,13,15,0.3) 100%)}
+  .nycos-yt-content{padding:150px 22px 28px;gap:22px}
+  .nycos-yt-tabs{border-radius:18px}
+  .nycos-yt-tab{padding:10px 14px}
+  .nycos-yt-title{font-size:34px}
+}
+@media (prefers-reduced-motion: reduce){.nycos-yt-photo{transition:none}}
 /* Events figure is a wide cutout whose left ~46% is thin trailing ribbon and spear; its body is the
    right 54%. The body is centred in the free space between the text column and the card's right edge,
    so the room on either side of the dancer matches (at least 48px each), rather
@@ -920,7 +956,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 <button type="button" onClick="{{ n.go }}" style="{{ n.style }}">{{ n.label }}<sc-if value="{{ n.hasKids }}" hint-placeholder-val="{{ false }}"><span style="{{ n.caretStyle }}">▾</span></sc-if></button>
 <sc-if value="{{ n.open }}" hint-placeholder-val="{{ false }}">
 <div class="nycos-dd-wrap" style="position:absolute;top:100%;left:-18px;padding-top:13px;z-index:60">
-<div class="nycos-dd-panel" style="min-width:268px;background:var(--surface-card);border:1px solid var(--border-subtle);border-top:2px solid var(--accent-primary);border-radius:var(--radius-sm);box-shadow:var(--shadow-card);padding:7px;display:flex;flex-direction:column;transform-origin:top left;animation:nycos-drop-in 160ms var(--ease-out) both">
+<div class="nycos-dd-panel" style="min-width:268px;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);box-shadow:var(--shadow-card);padding:7px;display:flex;flex-direction:column;transform-origin:top left;animation:nycos-drop-in 160ms var(--ease-out) both">
 <sc-for list="{{ n.kids }}" as="k" hint-placeholder-count="3">
 <button type="button" onClick="{{ k.go }}" onMouseEnter="{{ k.enter }}" onMouseLeave="{{ k.leave }}" style="{{ k.style }}">
 <span style="{{ k.iconStyle }}">
@@ -957,7 +993,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 <button type="button" onClick="{{ n.go }}" style="{{ n.style }}">{{ n.label }}<sc-if value="{{ n.hasKids }}" hint-placeholder-val="{{ false }}"><span style="{{ n.caretStyle }}">▾</span></sc-if></button>
 <sc-if value="{{ n.open }}" hint-placeholder-val="{{ false }}">
 <div class="nycos-dd-wrap" style="position:absolute;top:100%;right:-18px;padding-top:13px;z-index:60">
-<div class="nycos-dd-panel" style="min-width:268px;background:var(--surface-card);border:1px solid var(--border-subtle);border-top:2px solid var(--accent-primary);border-radius:var(--radius-sm);box-shadow:var(--shadow-card);padding:7px;display:flex;flex-direction:column;transform-origin:top right;animation:nycos-drop-in 160ms var(--ease-out) both">
+<div class="nycos-dd-panel" style="min-width:268px;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);box-shadow:var(--shadow-card);padding:7px;display:flex;flex-direction:column;transform-origin:top right;animation:nycos-drop-in 160ms var(--ease-out) both">
 <sc-for list="{{ n.kids }}" as="k" hint-placeholder-count="3">
 <button type="button" onClick="{{ k.go }}" onMouseEnter="{{ k.enter }}" onMouseLeave="{{ k.leave }}" style="{{ k.style }}">
 <span style="{{ k.iconStyle }}">
@@ -1059,7 +1095,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 <div class="nycos-grid-collapse" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px">
 <sc-for list="{{ t.events }}" as="e" hint-placeholder-count="3">
 <button type="button" onClick="{{ goEvents }}" style="display:flex;flex-direction:column;gap:14px;cursor:pointer;background:none;border:none;margin:0;padding:0;text-align:left;font:inherit;color:inherit;width:100%">
-<div style="position:relative;aspect-ratio:2/3;border-radius:var(--radius-sm);overflow:hidden;background:var(--color-ink-deep)">
+<div class="nycos-ev-thumb" style="position:relative;aspect-ratio:2/3;border-radius:var(--radius-sm);overflow:hidden;background:var(--color-ink-deep)">
 <img src="{{ e.img }}" alt="{{ e.title }}" style="width:100%;height:100%;object-fit:cover;object-position:top center" loading="lazy">
 </div>
 <div style="display:flex;flex-direction:column;gap:6px">
@@ -1317,7 +1353,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 <sc-if value="{{ c.hasImg }}" hint-placeholder-val="{{ false }}">
 <div></div>
 </sc-if>
-<div class="nycos-grid-collapse" style="display:grid;grid-template-columns:repeat(2,1fr);gap:22px 32px;padding:22px 26px;background:var(--surface-page-alt);border-left:2px solid var(--accent-primary)">
+<div class="nycos-grid-collapse" style="display:grid;grid-template-columns:repeat(2,1fr);gap:22px 32px;padding:22px 26px;background:var(--surface-page-alt)">
 <sc-for list="{{ c.detail }}" as="d" hint-placeholder-count="4">
 <div style="display:flex;flex-direction:column;gap:5px">
 <span style="font-family:var(--font-mono);font-size:9.5px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-tertiary)">{{ d.k }}</span>
@@ -1551,7 +1587,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </div>
 
 <p style="font-size:16px;line-height:1.75;color:var(--text-primary);margin:0;text-wrap:pretty">{{ sel.bio }}</p>
-<div style="display:flex;flex-direction:column;gap:8px;padding:20px 24px;background:var(--surface-page-alt);border-left:2px solid var(--color-gold)">
+<div style="display:flex;flex-direction:column;gap:8px;padding:20px 24px;background:var(--surface-page-alt)">
 <span style="font-family:var(--font-mono);font-size:9px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-tertiary)">{{ t.inCnLabel }}</span>
 <p style="font-family:var(--font-cjk-serif);font-size:15px;line-height:1.9;color:var(--text-secondary);margin:0">{{ sel.cnBio }}</p>
 </div>
@@ -1623,7 +1659,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 <span style="font-size:14px;color:var(--text-primary)">{{ t.fMinor }}</span>
 </label>
 <sc-if value="{{ form.minor }}" hint-placeholder-val="{{ false }}">
-<div class="nycos-grid-collapse" style="display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:22px 24px;background:var(--surface-page-alt);border-left:2px solid var(--color-gold)">
+<div class="nycos-grid-collapse" style="display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:22px 24px;background:var(--surface-page-alt)">
 <x-import component-from-global-scope="NYCOSDesignSystem_c356de.Input" label="{{ t.fEmerg }}" placeholder="{{ t.fEmergPh }}" value="{{ form.emerg }}" on-change="{{ onEmerg }}" required="{{ true }}" hint-size="100%,64px"></x-import>
 <x-import component-from-global-scope="NYCOSDesignSystem_c356de.Input" label="{{ t.fEmergPhone }}" placeholder="(212) 000-0000" value="{{ form.emergPhone }}" on-change="{{ onEmergPhone }}" required="{{ true }}" hint-size="100%,64px"></x-import>
 </div>
@@ -1631,7 +1667,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </div>
 
 <sc-if value="{{ regError }}" hint-placeholder-val="{{ false }}">
-<div style="padding:14px 18px;background:var(--surface-tint-blush);border-left:2px solid var(--accent-primary);border-radius:var(--radius-sm);animation:nycos-fade-up 180ms var(--ease-out) both">
+<div style="padding:14px 18px;background:var(--surface-tint-blush);border-radius:var(--radius-sm);animation:nycos-fade-up 180ms var(--ease-out) both">
 <span style="font-size:13.5px;color:var(--accent-primary)">{{ regError }}</span>
 </div>
 </sc-if>
@@ -1644,7 +1680,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </sc-if>
 
 <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
-<div style="background:var(--surface-card);border:1px solid var(--border-subtle);border-top:3px solid var(--accent-primary);border-radius:var(--radius-sm);padding:44px 40px;display:flex;flex-direction:column;gap:20px;animation:nycos-fade-up 240ms var(--ease-out) both">
+<div style="background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:44px 40px;display:flex;flex-direction:column;gap:20px;animation:nycos-fade-up 240ms var(--ease-out) both">
 <span style="font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent-primary)">{{ t.thanksLabel }}</span>
 <h3 style="font-family:var(--font-display);font-weight:400;font-size:34px;letter-spacing:-0.08em;color:var(--text-primary);margin:0;text-wrap:pretty">{{ t.thanksTitle }}</h3>
 <p style="font-size:15px;line-height:1.7;color:var(--text-secondary);margin:0;max-width:620px;text-wrap:pretty">{{ t.thanksBody }}</p>
@@ -1736,11 +1772,11 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </x-import>
 </div>
 
-<section style="background:var(--surface-page-alt);padding:80px 32px">
+<section class="nycos-mission-photo" data-no-reveal="">
 <div style="max-width:820px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">
-<span style="font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-accent)">{{ t.missionLabel }}</span>
+<span style="font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:color-mix(in srgb,var(--color-gold) 45%,#fff)">{{ t.missionLabel }}</span>
 <div style="width:28px;height:1px;background:var(--color-gold)"></div>
-<p style="font-family:var(--font-display);font-weight:400;font-size:29px;line-height:1.5;letter-spacing:-0.08em;color:var(--text-primary);margin:0;text-wrap:pretty">{{ t.mission }}</p>
+<p style="font-family:var(--font-display);font-weight:400;font-size:29px;line-height:1.5;letter-spacing:-0.08em;color:#fff;margin:0;text-wrap:pretty">{{ t.mission }}</p>
 </div>
 </section>
 
@@ -1887,7 +1923,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </div>
 <div class="nycos-grid-collapse" style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px">
 <sc-for list="{{ t.vlHow }}" as="h" hint-placeholder-count="3">
-<div style="display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:2px solid var(--accent-primary)">
+<div style="display:flex;flex-direction:column;gap:10px;">
 <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.2em;color:var(--color-gold)">{{ h.n }}</span>
 <span style="font-family:var(--font-display);font-size:23px;letter-spacing:-0.08em;color:var(--text-primary);line-height:1.2">{{ h.title }}</span>
 <p style="font-size:14.5px;line-height:1.75;color:var(--text-secondary);margin:0;text-wrap:pretty">{{ h.body }}</p>
@@ -1955,24 +1991,29 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </div>
 </section>
 
-<section style="background:var(--surface-card);padding:76px 32px">
-<div style="max-width:1200px;margin:0 auto">
-<div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;border-bottom:2px solid var(--color-ink);padding-bottom:12px;margin-bottom:8px">
+<section data-no-reveal="" style="background:var(--surface-card);padding:76px 32px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
 <h2 style="font-family:var(--font-display);font-weight:400;font-size:30px;letter-spacing:-0.08em;color:var(--text-primary);margin:0;text-wrap:pretty">{{ t.ytDoLabel }}</h2>
-</div>
-<sc-for list="{{ t.ytDo }}" as="d" hint-placeholder-count="4">
-<div class="nycos-grid-collapse" style="display:grid;grid-template-columns:170px 1fr 200px;gap:32px;align-items:start;padding:26px 4px;border-bottom:1px solid var(--border-subtle)">
-<div style="display:flex;align-items:baseline;gap:12px">
-<span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;color:var(--color-gold)">{{ d.n }}</span>
-<span style="font-family:var(--font-cjk-serif);font-size:18px;color:var(--text-secondary);line-height:1.4">{{ d.cn }}</span>
-</div>
-<div style="display:flex;flex-direction:column;gap:8px">
-<span style="font-family:var(--font-display);font-size:24px;letter-spacing:-0.08em;color:var(--text-primary);line-height:1.18">{{ d.title }}</span>
-<p style="font-size:14.5px;line-height:1.7;color:var(--text-secondary);margin:0;max-width:560px;text-wrap:pretty">{{ d.body }}</p>
-</div>
-<span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-tertiary);line-height:1.6">{{ d.meta }}</span>
-</div>
+<div class="nycos-yt-card">
+<sc-for list="{{ ytSlides }}" as="p" hint-placeholder-count="4">
+<div class="nycos-yt-photo" data-shot="{{ p.shot }}" style="{{ p.photoStyle }}"></div>
 </sc-for>
+<div class="nycos-yt-shade"></div>
+<div class="nycos-yt-content">
+<div class="nycos-yt-tabs">
+<sc-for list="{{ ytSlides }}" as="p" hint-placeholder-count="4">
+<button type="button" class="nycos-yt-tab" aria-pressed="{{ p.pressed }}" onClick="{{ p.pick }}">{{ p.tab }}</button>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px;align-self:stretch" aria-live="polite">
+<span style="font-family:var(--font-cjk-serif);font-size:17px;line-height:1.4;color:var(--color-gold-soft)">{{ ytSel.cn }}</span>
+<h3 class="nycos-yt-title">{{ ytSel.title }}</h3>
+<p style="font-size:17px;line-height:1.65;color:rgba(255,255,255,0.88);margin:0;max-width:500px;text-wrap:pretty">{{ ytSel.body }}</p>
+<span style="font-family:var(--font-body);font-size:13.5px;color:rgba(255,255,255,0.68)">{{ ytSel.meta }}</span>
+</div>
+<a class="nycos-yt-cta" href="mailto:nycosyouth@gmail.com">{{ t.ytJoinBtn }} <span aria-hidden="true">→</span></a>
+</div>
+</div>
 </div>
 </section>
 
@@ -1995,11 +2036,11 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </div>
 <div style="display:flex;flex-direction:column;gap:12px;border-left:1px solid var(--border-subtle);padding-left:28px">
 <span style="font-family:var(--font-mono);font-size:9.5px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--color-gold)">{{ t.ytProgLabel }}</span>
-<sc-for list="{{ t.ytProg }}" as="p" hint-placeholder-count="3">
-<div style="display:flex;flex-direction:column;gap:4px;padding:11px 0;border-bottom:1px solid var(--border-subtle)">
-<span style="font-family:var(--font-display);font-size:18px;letter-spacing:-0.08em;color:var(--text-primary);line-height:1.3">{{ p.name }}</span>
+<sc-for list="{{ ytProgList }}" as="p" hint-placeholder-count="3">
+<button type="button" onClick="{{ p.open }}" style="display:flex;flex-direction:column;gap:4px;padding:11px 0;border:none;border-bottom:1px solid var(--border-subtle);background:none;margin:0;text-align:left;font:inherit;color:var(--text-primary);cursor:pointer;width:100%;transition:color 160ms var(--ease-out)" style-hover="color:var(--text-accent)">
+<span style="font-family:var(--font-display);font-size:18px;letter-spacing:-0.08em;line-height:1.3">{{ p.name }}</span>
 <span style="font-size:13px;line-height:1.5;color:var(--text-secondary)">{{ p.from }}</span>
-</div>
+</button>
 </sc-for>
 </div>
 </div>
@@ -2114,7 +2155,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </a>
 <sc-if value="{{ c.open }}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;top:100%;right:0;padding-top:8px;z-index:70">
-<div style="min-width:222px;background:var(--surface-card);border:1px solid var(--border-subtle);border-top:2px solid var(--accent-primary);border-radius:var(--radius-sm);box-shadow:var(--shadow-card);padding:6px;display:flex;flex-direction:column">
+<div style="min-width:222px;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);box-shadow:var(--shadow-card);padding:6px;display:flex;flex-direction:column">
 <sc-for list="{{ c.opts }}" as="o" hint-placeholder-count="4">
 <a onClick="{{ o.pick }}" onMouseEnter="{{ o.enter }}" onMouseLeave="{{ o.leave }}" style="{{ o.style }}">
 <span>{{ o.label }}</span>
@@ -2137,7 +2178,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 <div>
 <div onClick="{{ p.open }}" onMouseEnter="{{ p.enter }}" onMouseLeave="{{ p.leave }}" style="{{ p.cardStyle }}">
 <sc-if value="{{ p.hasImg }}" hint-placeholder-val="{{ false }}">
-<div style="background:var(--surface-page-alt);border-bottom:1px solid var(--border-subtle);position:relative;overflow:hidden">
+<div class="nycos-ev-thumb" style="background:var(--surface-page-alt);border-bottom:1px solid var(--border-subtle);position:relative;overflow:hidden">
 <img src="{{ p.img }}" alt="{{ p.title }}" style="display:block;width:100%;height:auto" onLoad="{{ p.imgLoaded }}" loading="lazy">
 <span style="{{ p.overlayStyle }}">{{ t.evGallery }}</span>
 <div style="position:absolute;top:13px;left:13px;display:flex;align-items:center;gap:7px;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-pill);padding:4px 10px">
@@ -2435,7 +2476,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </label>
 </div>
 
-<div style="display:flex;flex-direction:column;gap:18px;padding:28px 30px;background:var(--surface-page);border:1px solid var(--border-subtle);border-top:2px solid var(--accent-primary);border-radius:var(--radius-sm)">
+<div style="display:flex;flex-direction:column;gap:18px;padding:28px 30px;background:var(--surface-page);border:1px solid var(--border-subtle);border-radius:var(--radius-sm)">
 <div style="display:flex;flex-direction:column;gap:6px">
 <span style="font-family:var(--font-mono);font-size:9.5px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-tertiary)">{{ t.mbFormTier }}</span>
 <span style="font-family:var(--font-display);letter-spacing:-0.08em;font-size:26px;line-height:1.15;color:var(--text-primary)">{{ tier.name }}</span>
@@ -2448,7 +2489,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </span>
 </div>
 <sc-if value="{{ isMZelle }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;flex-direction:column;gap:14px;padding:20px 22px;background:var(--surface-tint-blush);border-left:2px solid var(--accent-primary)">
+<div style="display:flex;flex-direction:column;gap:14px;padding:20px 22px;background:var(--surface-tint-blush)">
 <span style="font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-primary)">{{ t.zTitle }}</span>
 <p style="font-size:13.5px;line-height:1.65;color:var(--text-primary);margin:0">{{ t.mZBody }}</p>
 <div style="display:flex;flex-direction:column;gap:5px">
@@ -2463,7 +2504,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 <a class="nycos-cta-btn" onClick="{{ joinNow }}" style="font-family:var(--font-body);font-weight:500;font-size:14px;text-align:center;padding:14px 24px;background:var(--accent-primary);color:#fff;border-radius:var(--radius-sm);text-decoration:none;cursor:pointer;opacity:{{ mSubmitOpacity }};transition:background 160ms var(--ease-out),transform var(--press-out) var(--ease-press-out);" style-hover="background:var(--accent-primary-hover)" style-active="transform:scale(0.97);transition:transform var(--press-in) var(--ease-press-in)">{{ mSubmitLabel }}</a>
 </sc-if>
 <sc-if value="{{ isMOnline }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;flex-direction:column;gap:14px;padding:16px 18px;background:var(--surface-page-alt);border-left:2px solid var(--color-gold)">
+<div style="display:flex;flex-direction:column;gap:14px;padding:16px 18px;background:var(--surface-page-alt)">
 <p style="font-size:13.5px;line-height:1.65;color:var(--text-secondary);margin:0">{{ t.onlineNote }}</p>
 <sc-if value="{{ paypalReady }}" hint-placeholder-val="{{ false }}">
 <div id="paypal-buttons-container" style="max-width:320px;min-height:44px"></div>
@@ -2474,17 +2515,17 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </div>
 </sc-if>
 <sc-if value="{{ mError }}" hint-placeholder-val="{{ false }}">
-<div style="padding:12px 16px;background:var(--surface-tint-blush);border-left:2px solid var(--accent-primary);border-radius:var(--radius-sm)">
+<div style="padding:12px 16px;background:var(--surface-tint-blush);border-radius:var(--radius-sm)">
 <span style="font-size:13px;color:var(--accent-primary)">{{ mError }}</span>
 </div>
 </sc-if>
-<span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-tertiary);line-height:1.7">{{ t.mbFootnote }}</span>
+<span style="font-family:var(--font-body);font-size:12px;color:var(--text-tertiary);line-height:1.6">{{ t.mbFootnote }}</span>
 </div>
 </div>
 </sc-if>
 
 <sc-if value="{{ joined }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding:40px 44px;background:var(--surface-page);border:1px solid var(--border-subtle);border-top:2px solid var(--accent-primary);border-radius:var(--radius-sm);max-width:640px;animation:nycos-fade-up 240ms var(--ease-out) both">
+<div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding:40px 44px;background:var(--surface-page);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);max-width:640px;animation:nycos-fade-up 240ms var(--ease-out) both">
 <span style="font-family:var(--font-display);letter-spacing:-0.08em;font-size:34px;line-height:1.1;color:var(--text-primary)">{{ t.mbThanksTitle }}</span>
 <p style="font-size:15.5px;line-height:1.7;color:var(--text-secondary);margin:0">{{ mbThanksBody }}</p>
 <a onClick="{{ joinAgain }}" style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-accent);text-decoration:none;border-bottom:1px solid currentColor;cursor:pointer;margin-top:4px">{{ t.mbThanksAgain }}</a>
@@ -2567,7 +2608,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </div>
 </div>
 
-<div style="display:flex;flex-direction:column;gap:18px;padding:28px 30px;background:var(--surface-page);border:1px solid var(--border-subtle);border-top:2px solid var(--accent-primary);border-radius:var(--radius-sm)">
+<div style="display:flex;flex-direction:column;gap:18px;padding:28px 30px;background:var(--surface-page);border:1px solid var(--border-subtle);border-radius:var(--radius-sm)">
 <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px">
 <span style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-tertiary)">{{ t.mbTotal }}</span>
 <span style="display:inline-flex;align-items:baseline;white-space:nowrap">
@@ -2576,7 +2617,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </span>
 </div>
 <sc-if value="{{ isDZelle }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;flex-direction:column;gap:14px;padding:20px 22px;background:var(--surface-tint-blush);border-left:2px solid var(--accent-primary)">
+<div style="display:flex;flex-direction:column;gap:14px;padding:20px 22px;background:var(--surface-tint-blush)">
 <span style="font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-primary)">{{ t.zTitle }}</span>
 <p style="font-size:13.5px;line-height:1.65;color:var(--text-primary);margin:0">{{ t.dZBody }}</p>
 <div style="display:flex;flex-direction:column;gap:5px">
@@ -2591,7 +2632,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 <a class="nycos-cta-btn" onClick="{{ donateNow }}" style="font-family:var(--font-body);font-weight:500;font-size:14px;text-align:center;padding:14px 24px;background:var(--accent-primary);color:#fff;border-radius:var(--radius-sm);text-decoration:none;cursor:pointer;opacity:{{ dSubmitOpacity }};transition:background 160ms var(--ease-out),transform var(--press-out) var(--ease-press-out);" style-hover="background:var(--accent-primary-hover)" style-active="transform:scale(0.97);transition:transform var(--press-in) var(--ease-press-in)">{{ dSubmitLabel }}</a>
 </sc-if>
 <sc-if value="{{ isDOnline }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;flex-direction:column;gap:14px;padding:16px 18px;background:var(--surface-page-alt);border-left:2px solid var(--color-gold)">
+<div style="display:flex;flex-direction:column;gap:14px;padding:16px 18px;background:var(--surface-page-alt)">
 <p style="font-size:13.5px;line-height:1.65;color:var(--text-secondary);margin:0">{{ t.onlineNote }}</p>
 <sc-if value="{{ paypalReady }}" hint-placeholder-val="{{ false }}">
 <div id="donate-paypal-buttons-container" style="max-width:320px;min-height:44px"></div>
@@ -2602,17 +2643,17 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </div>
 </sc-if>
 <sc-if value="{{ dError }}" hint-placeholder-val="{{ false }}">
-<div style="padding:12px 16px;background:var(--surface-tint-blush);border-left:2px solid var(--accent-primary);border-radius:var(--radius-sm)">
+<div style="padding:12px 16px;background:var(--surface-tint-blush);border-radius:var(--radius-sm)">
 <span style="font-size:13px;color:var(--accent-primary)">{{ dError }}</span>
 </div>
 </sc-if>
-<span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-tertiary);line-height:1.7">{{ t.dFootnote }}</span>
+<span style="font-family:var(--font-body);font-size:12px;color:var(--text-tertiary);line-height:1.6">{{ t.dFootnote }}</span>
 </div>
 </div>
 </sc-if>
 
 <sc-if value="{{ donated }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding:40px 44px;background:var(--surface-page);border:1px solid var(--border-subtle);border-top:2px solid var(--accent-primary);border-radius:var(--radius-sm);max-width:640px;animation:nycos-fade-up 240ms var(--ease-out) both">
+<div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding:40px 44px;background:var(--surface-page);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);max-width:640px;animation:nycos-fade-up 240ms var(--ease-out) both">
 <span style="font-family:var(--font-display);letter-spacing:-0.08em;font-size:34px;line-height:1.1;color:var(--text-primary)">{{ t.dThanksTitle }}</span>
 <p style="font-size:15.5px;line-height:1.7;color:var(--text-secondary);margin:0">{{ dThanksBody }}</p>
 <a onClick="{{ donateAgain }}" style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-accent);text-decoration:none;border-bottom:1px solid currentColor;cursor:pointer;margin-top:4px">{{ t.dThanksAgain }}</a>
@@ -3039,7 +3080,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </div>
 </div>
 <sc-if value="{{ sendError }}" hint-placeholder-val="{{ false }}">
-<div style="padding:14px 18px;background:var(--surface-tint-blush);border-left:2px solid var(--accent-primary);border-radius:var(--radius-sm);animation:nycos-fade-up 180ms var(--ease-out) both">
+<div style="padding:14px 18px;background:var(--surface-tint-blush);border-radius:var(--radius-sm);animation:nycos-fade-up 180ms var(--ease-out) both">
 <span style="font-size:13.5px;color:var(--accent-primary)">{{ sendError }}</span>
 </div>
 </sc-if>
@@ -3050,7 +3091,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </sc-if>
 
 <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;flex-direction:column;gap:13px;align-items:flex-start;padding:38px 40px;background:var(--surface-card);border:1px solid var(--border-subtle);border-top:2px solid var(--accent-primary);border-radius:var(--radius-sm);animation:nycos-fade-up 240ms var(--ease-out) both">
+<div style="display:flex;flex-direction:column;gap:13px;align-items:flex-start;padding:38px 40px;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);animation:nycos-fade-up 240ms var(--ease-out) both">
 <span style="font-family:var(--font-display);letter-spacing:-0.08em;font-size:32px;line-height:1.1;color:var(--text-primary)">{{ t.ctSentTitle }}</span>
 <p style="font-size:15.5px;line-height:1.7;color:var(--text-secondary);margin:0;max-width:520px;text-wrap:pretty">{{ t.ctSentBody }}</p>
 <a onClick="{{ sendAgain }}" style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-accent);text-decoration:none;border-bottom:1px solid currentColor;cursor:pointer;margin-top:4px">{{ t.ctSentAgain }}</a>
@@ -3071,7 +3112,7 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </div>
 
 <div style="display:flex;flex-direction:column;gap:26px">
-<div style="display:flex;flex-direction:column;gap:14px;padding:28px 30px;background:var(--surface-card);border:1px solid var(--border-subtle);border-top:2px solid var(--color-gold);border-radius:var(--radius-sm)">
+<div style="display:flex;flex-direction:column;gap:14px;padding:28px 30px;background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:var(--radius-sm)">
 <span style="font-family:var(--font-mono);font-size:9.5px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-tertiary)">{{ t.ctDetailLabel }}</span>
 <span style="font-family:var(--font-display);letter-spacing:-0.08em;font-size:26px;line-height:1.15;color:var(--text-primary)">{{ t.ctVisitTitle }}</span>
 <div style="display:flex;flex-direction:column;gap:3px;font-size:14.5px;line-height:1.6;color:var(--text-primary)">
@@ -4125,17 +4166,12 @@ const EN = {
   ytQuoteBy: 'NYCOS Youth Troupe · Established 2012',
   ytDoLabel: 'What the troupe does',
   ytDo: [
-    { n: '01', cn: '觀摩演出', title: 'Watching opera together', body: 'Members attend performances as a group and talk them through afterwards — the fastest way into an art form this dense.', meta: 'Throughout the year' },
-    { n: '02', cn: '學戲 · 文武場', title: 'Studying performance and the ensemble', body: 'Training in opera performance technique and in the 文武場 — the melodic and percussion ensemble that drives every scene from the side of the stage.', meta: 'Weekly rehearsal' },
-    { n: '03', cn: '清唱 · 彩唱', title: 'Concert singing and full costume', body: 'Members appear in the Society’s public programmes both in concert dress and in full costume and painted face.', meta: 'Seasonal · Public' },
-    { n: '04', cn: '藝苑卮言', title: 'The lecture series', body: 'Talks on Chinese opera hosted on American university campuses, bringing the repertoire to audiences who have never encountered it.', meta: 'On campus · By invitation' }
+    { n: '01', tab: 'Watching', cn: '觀摩演出', title: 'Watching opera together', body: 'Members attend performances as a group and talk them through afterwards — the fastest way into an art form this dense.', meta: 'Throughout the year' },
+    { n: '02', tab: 'Training', cn: '學戲 · 文武場', title: 'Studying performance and the ensemble', body: 'Training in opera performance technique and in the 文武場 — the melodic and percussion ensemble that drives every scene from the side of the stage.', meta: 'Weekly rehearsal' },
+    { n: '03', tab: 'Performing', cn: '清唱 · 彩唱', title: 'Concert singing and full costume', body: 'Members appear in the Society’s public programmes both in concert dress and in full costume and painted face.', meta: 'Seasonal · Public' },
+    { n: '04', tab: 'Lectures', cn: '藝苑卮言', title: 'The lecture series', body: 'Talks on Chinese opera hosted on American university campuses, bringing the repertoire to audiences who have never encountered it.', meta: 'On campus · By invitation' }
   ],
   ytProgLabel: 'Recent programme',
-  ytProg: [
-    { name: 'Chinese Opera Concert by the Youth Troupe', from: '2025 Spring International Cultural Exchange Festival' },
-    { name: 'Ling Ke 凌珂', from: 'Guest · Dalian Jingju Theatre' },
-    { name: 'Zhu Bocheng 朱柏澄', from: 'Guest · Contemporary Legend Theater' }
-  ],
   ytJoinLabel: 'Join the troupe',
   ytJoinTitle: 'You do not need to have done this before',
   ytJoinBody: 'The troupe is open to students and young professionals in the New York area. Write to us with a line about yourself and what draws you to this — no audition tape required to start the conversation.',
@@ -4279,7 +4315,7 @@ const EN = {
   evGallery: 'View event',
   evPast: [
     {
-      ts: '2026-11-24', img: '/assets/chinese-opera-poster.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: 'Nov 2026', day: 'Tue 24 and Wed 25 November 2026', time: '7:00 PM', place: 'A.R.T./New York Theatres, Manhattan', tag: 'Winter Festival', title: 'Winter Festival: Jingju & Kunqu',
+      ts: '2026-11-24', troupe: true, img: '/assets/chinese-opera-poster.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: 'Nov 2026', day: 'Tue 24 and Wed 25 November 2026', time: '7:00 PM', place: 'A.R.T./New York Theatres, Manhattan', tag: 'Winter Festival', title: 'Winter Festival: Jingju & Kunqu',
       cn: '冬季文化交流節：京劇與崑曲', venue: 'A.R.T./New York Theatres', shots: 0, link: '/winter-festival', internal: true, linkLabel: 'Festival page',
       note: '2026 NYCOS Winter Cultural Exchange Festival: two nights of Chinese opera at A.R.T./New York Theatres, with Jingju on Nov 24 and Kunqu on Nov 25, each night with a showcase by the Youth Troupe.',
       facts: [
@@ -4306,7 +4342,7 @@ const EN = {
       ]
     },
     {
-      ts: '2023-08-06', img: '/assets/poster-2023-08-06-dan-role-showcase.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: 'Aug 2023', day: 'Sun 6 August 2023', time: '1:00 PM', place: 'Flushing Town Hall, Queens', tag: 'Concert', title: 'Jingju Dan-Role Showcase',
+      ts: '2023-08-06', troupe: true, img: '/assets/poster-2023-08-06-dan-role-showcase.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: 'Aug 2023', day: 'Sun 6 August 2023', time: '1:00 PM', place: 'Flushing Town Hall, Queens', tag: 'Concert', title: 'Jingju Dan-Role Showcase',
       cn: '紐約梨園社京劇旦角展演專場', venue: 'Flushing Town Hall', shots: 0,
       note: '2023 Summer Concert of Chinese Opera — a NYCOS and NYCOS Youth Troupe production featuring Lian Jinfeng, Suo Lin Nang, Chun Qiu Pei and Shi Yu Zhuo.',
       facts: [
@@ -4319,7 +4355,7 @@ const EN = {
       ]
     },
     {
-      ts: '2023-08-20', img: '/assets/poster-2023-08-20-summer-workshop.webp', kind: 'community', art: 'opera', fmt: 'inperson', date: 'Aug 2023', day: 'Sun 20 August 2023', time: '1:00 PM', place: 'Flushing Town Hall, Queens', tag: 'Workshop', title: 'Summer Chinese Opera Workshop',
+      ts: '2023-08-20', troupe: true, img: '/assets/poster-2023-08-20-summer-workshop.webp', kind: 'community', art: 'opera', fmt: 'inperson', date: 'Aug 2023', day: 'Sun 20 August 2023', time: '1:00 PM', place: 'Flushing Town Hall, Queens', tag: 'Workshop', title: 'Summer Chinese Opera Workshop',
       cn: '2023\u5eff\u590f\u6232\u66f2\u5de5\u4f5c\u574a', venue: 'Flushing Town Hall', shots: 0,
       note: 'A NYCOS Youth Troupe production \u2014 a summer concert spanning Jingju, Kunqu, Chinese traditional painting and calligraphy.',
       facts: [
@@ -4332,7 +4368,7 @@ const EN = {
       ]
     },
     {
-      ts: '2019-02-16', img: '/assets/poster-2019-02-16-spring-concert-youth-troupe.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: 'Feb 2019', day: 'Sat 16 February 2019', time: '2:00 – 3:30 PM', place: 'Flushing Library Auditorium, Queens', tag: 'Concert', title: 'Spring Concert of Beijing Opera by Youth Troupe',
+      ts: '2019-02-16', troupe: true, img: '/assets/poster-2019-02-16-spring-concert-youth-troupe.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: 'Feb 2019', day: 'Sat 16 February 2019', time: '2:00 – 3:30 PM', place: 'Flushing Library Auditorium, Queens', tag: 'Concert', title: 'Spring Concert of Beijing Opera by Youth Troupe',
       cn: '2019年紐約梨園社青年團京劇專場', venue: 'Flushing Library Auditorium', shots: 0,
       note: 'A NYCOS and NYCOS Youth Troupe production — arias by the female-role class, plus full scenes from The Marriage of Hezhu and Wu Jia Po. Free admission.',
       facts: [
@@ -4384,7 +4420,7 @@ const EN = {
       ]
     },
     {
-      ts: '2026-02-01', img: '/assets/poster-2026-spring-concert.webp', program: '/assets/program-2026-spring-concert.webp', kind: 'stage', art: 'opera', fmt: 'inperson', feat: true, date: 'Feb 2026', day: 'Sun 1 February 2026', time: '1:00 – 4:00 PM', place: 'Flushing Town Hall, Queens', tag: 'Concert', title: '2026 Spring Concert of Chinese Opera',
+      ts: '2026-02-01', troupe: true, img: '/assets/poster-2026-spring-concert.webp', program: '/assets/program-2026-spring-concert.webp', kind: 'stage', art: 'opera', fmt: 'inperson', feat: true, date: 'Feb 2026', day: 'Sun 1 February 2026', time: '1:00 – 4:00 PM', place: 'Flushing Town Hall, Queens', tag: 'Concert', title: '2026 Spring Concert of Chinese Opera',
       cn: '青年團春季師生專場演出', venue: 'Flushing Town Hall', shots: 0,
       note: 'A NYCOS production — the Youth Troupe’s spring concert, teachers and students on the same stage.',
       facts: [
@@ -4398,7 +4434,7 @@ const EN = {
       ]
     },
     {
-      ts: '2023-11-19', img: '/assets/poster-2023-11-19-thanksgiving.webp', kind: 'community', art: 'opera', fmt: 'inperson', date: 'Nov 2023', day: 'Sun 19 November 2023', time: '3:00 – 5:00 PM', place: 'Superb Gallery of Art NYC, Manhattan', tag: 'Community', title: 'When Chinese Opera Meets Thanksgiving',
+      ts: '2023-11-19', troupe: true, img: '/assets/poster-2023-11-19-thanksgiving.webp', kind: 'community', art: 'opera', fmt: 'inperson', date: 'Nov 2023', day: 'Sun 19 November 2023', time: '3:00 – 5:00 PM', place: 'Superb Gallery of Art NYC, Manhattan', tag: 'Community', title: 'When Chinese Opera Meets Thanksgiving',
       cn: '京劇與感恩：經典劇目《鎖麟囊》賞析', venue: 'Superb Gallery of Art NYC', shots: 0,
       note: 'A Youth Troupe of NYCOS gathering — come together and express gratitude with friends and family through the classic opera Suo Lin Nang.',
       facts: [
@@ -4412,7 +4448,7 @@ const EN = {
       ]
     },
     {
-      ts: '2024-02-03', img: '/assets/poster-2024-02-03-spring-concert.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: 'Feb 2024', day: 'Sat 3 February 2024', time: '1:00 PM', place: 'Flushing Town Hall, Queens', tag: 'Youth Troupe', title: 'Youth Troupe Jingju: Zhang-School \u201cWoman Escorted Under Guard\u201d & \u201cThe Trial\u201d',
+      ts: '2024-02-03', troupe: true, img: '/assets/poster-2024-02-03-spring-concert.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: 'Feb 2024', day: 'Sat 3 February 2024', time: '1:00 PM', place: 'Flushing Town Hall, Queens', tag: 'Youth Troupe', title: 'Youth Troupe Jingju: Zhang-School \u201cWoman Escorted Under Guard\u201d & \u201cThe Trial\u201d',
       cn: '2024紐約梨園社青年團京劇專場：張派《女起解》選段《三堂會審》', venue: 'Flushing Town Hall', shots: 0,
       note: 'A NYCOS production — the Youth Troupe\u2019s spring concert of Jingju classics.',
       facts: [
@@ -4492,7 +4528,7 @@ const EN = {
       ]
     },
     {
-      ts: '2025-03-15', img: '/uploads/lingke-poster.webp', youtube: 'https://youtube.com/playlist?list=PLhdFj4mpkMuKwfstZjiOgN9gpy3X33Kq6&si=rLKqitv1-0qMbyB1', kind: 'stage', art: 'opera', fmt: 'inperson', feat: true, date: 'Mar 2025', day: 'Sat 15 March 2025', time: '1:30 – 5:30 PM', place: 'Florence Gould Theater, Manhattan', tag: 'Concert', title: 'Youth Troupe Chinese Opera Concert',
+      ts: '2025-03-15', troupe: true, img: '/uploads/lingke-poster.webp', youtube: 'https://youtube.com/playlist?list=PLhdFj4mpkMuKwfstZjiOgN9gpy3X33Kq6&si=rLKqitv1-0qMbyB1', kind: 'stage', art: 'opera', fmt: 'inperson', feat: true, date: 'Mar 2025', day: 'Sat 15 March 2025', time: '1:30 – 5:30 PM', place: 'Florence Gould Theater, Manhattan', tag: 'Concert', title: 'Youth Troupe Chinese Opera Concert',
       cn: '青年團京劇崑曲展演專場', venue: 'L’Alliance New York · Florence Gould Theater', shots: 12,
       note: 'The Youth Troupe’s programme within the Society’s spring festival — a four-hour afternoon of Jingju and Kunqu.',
       facts: [
@@ -4523,7 +4559,7 @@ const EN = {
       ]
     },
     {
-      ts: '2022-06-18', img: '/assets/poster-2022-06-18-teachers-students.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: 'Jun 2022', day: 'Sat 18 June 2022', time: '1:00 PM', place: 'Flushing Town Hall, Queens', tag: 'Concert', title: '2022 Performance by Teachers and Students',
+      ts: '2022-06-18', troupe: true, img: '/assets/poster-2022-06-18-teachers-students.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: 'Jun 2022', day: 'Sat 18 June 2022', time: '1:00 PM', place: 'Flushing Town Hall, Queens', tag: 'Concert', title: '2022 Performance by Teachers and Students',
       cn: '夏季師生交流京劇專場', venue: 'Flushing Town Hall', shots: 0,
       note: 'Teachers and students of the Youth Troupe on the same stage — classic arias and three full excerpts.',
       facts: [
@@ -4538,7 +4574,7 @@ const EN = {
       ]
     },
     {
-      ts: '2022-03-19', img: '/assets/poster-2022-03-19-10th-anniversary.webp', kind: 'stage', art: 'opera', fmt: 'inperson', feat: true, date: 'Mar 2022', day: 'Sat 19 March 2022', time: '1:00 PM', place: 'Flushing Town Hall, Queens', tag: 'Anniversary', title: 'Youth Troupe 10th Anniversary Jingju Concert',
+      ts: '2022-03-19', troupe: true, img: '/assets/poster-2022-03-19-10th-anniversary.webp', kind: 'stage', art: 'opera', fmt: 'inperson', feat: true, date: 'Mar 2022', day: 'Sat 19 March 2022', time: '1:00 PM', place: 'Flushing Town Hall, Queens', tag: 'Anniversary', title: 'Youth Troupe 10th Anniversary Jingju Concert',
       cn: '青年團十週年京劇專場', venue: 'Flushing Town Hall', shots: 0,
       note: 'Ten years of the Youth Troupe, marked with three full excerpts, four famous arias, a flute solo and a solo dance.',
       facts: [
@@ -4690,7 +4726,7 @@ const EN = {
   abCalBody: 'The Calligraphy Program teaches under the studio name 染毫書房. Its instructors come from the Association of Chinese Calligraphy in America and the North American Chinese Calligraphers Association, and have taught brush technique here since 2015. Classes are open to every age and every level of experience.',
   abCalCta: 'Meet the instructors',
   abPeopleLabel: 'Our People',
-  abPeopleTitle: 'Fourteen people, one society',
+  abPeopleTitle: 'The people behind the Society',
   people: [
     { role: 'Chairperson', names: ['Florence K. Yu'] },
     { role: 'President', names: ['Thomas Hill'] },
@@ -5143,17 +5179,12 @@ const ZH = {
   ytQuoteBy: '紐約梨園社青年團 · 成立於二〇一二年',
   ytDoLabel: '青年團的活動',
   ytDo: [
-    { n: '01', cn: '觀摩演出', title: '觀摩戲曲演出', body: '成員結伴觀劇，散場後一同討論：進入這門繁複藝術最快的一條路。', meta: '全年不定期' },
-    { n: '02', cn: '學戲 · 文武場', title: '學習戲曲表演及文武場', body: '學習戲曲表演技法，以及在台側撐起整場戲的文武場：管弦與鑼鼓。', meta: '每週排練' },
-    { n: '03', cn: '清唱 · 彩唱', title: '登臺清唱彩唱', body: '成員在本社公開演出中登台，既有清唱，也有全副行頭的彩唱。', meta: '依節令 · 公開' },
-    { n: '04', cn: '藝苑卮言', title: '「藝苑卮言」系列講座', body: '在美國大學校園舉辦的戲曲講座，把劇目帶給從未接觸過的觀眾。', meta: '校園 · 邀約' }
+    { n: '01', tab: '觀摩', cn: '觀摩演出', title: '觀摩戲曲演出', body: '成員結伴觀劇，散場後一同討論：進入這門繁複藝術最快的一條路。', meta: '全年不定期' },
+    { n: '02', tab: '學戲', cn: '學戲 · 文武場', title: '學習戲曲表演及文武場', body: '學習戲曲表演技法，以及在台側撐起整場戲的文武場：管弦與鑼鼓。', meta: '每週排練' },
+    { n: '03', tab: '演唱', cn: '清唱 · 彩唱', title: '登臺清唱彩唱', body: '成員在本社公開演出中登台，既有清唱，也有全副行頭的彩唱。', meta: '依節令 · 公開' },
+    { n: '04', tab: '講座', cn: '藝苑卮言', title: '「藝苑卮言」系列講座', body: '在美國大學校園舉辦的戲曲講座，把劇目帶給從未接觸過的觀眾。', meta: '校園 · 邀約' }
   ],
   ytProgLabel: '近期節目',
-  ytProg: [
-    { name: '青年團京劇崑曲展演專場', from: '2025 紐約梨園社春季文化交流節' },
-    { name: '凌珂', from: '特邀 · 大連京劇院' },
-    { name: '朱柏澄', from: '特邀 · 當代傳奇劇場' }
-  ],
   ytJoinLabel: '加入青年團',
   ytJoinTitle: '你不需要有任何基礎',
   ytJoinBody: '青年團歡迎紐約地區的學生與在職青年。來信簡單介紹自己，以及是什麼吸引你來，不需要先錄一段試唱。',
@@ -5298,7 +5329,7 @@ const ZH = {
   evGallery: '查看活動',
   evPast: [
     {
-      ts: '2026-11-24', img: '/assets/chinese-opera-poster.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: '2026年11月', day: '2026年11月24、25日（週二、週三）', time: '晚上7:00', place: 'A.R.T./New York Theatres，曼哈頓', tag: '冬季藝術節', title: '冬季藝術節：京劇與崑曲',
+      ts: '2026-11-24', troupe: true, img: '/assets/chinese-opera-poster.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: '2026年11月', day: '2026年11月24、25日（週二、週三）', time: '晚上7:00', place: 'A.R.T./New York Theatres，曼哈頓', tag: '冬季藝術節', title: '冬季藝術節：京劇與崑曲',
       cn: 'Winter Festival: Jingju & Kunqu', venue: 'A.R.T./New York Theatres', shots: 0, link: '/winter-festival', internal: true, linkLabel: '冬季藝術節頁面',
       note: '2026紐約梨園社冬季文化交流節：兩晚戲曲演出，11月24日京劇、11月25日崑曲，每晚皆有青年團學員匯報。',
       facts: [
@@ -5325,7 +5356,7 @@ const ZH = {
       ]
     },
     {
-      ts: '2023-08-06', img: '/assets/poster-2023-08-06-dan-role-showcase.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: '2023年8月', day: '2023年8月6日（週日）', time: '下午1:00', place: '法拉盛市政廳', tag: '展演', title: '京劇旦角展演專場',
+      ts: '2023-08-06', troupe: true, img: '/assets/poster-2023-08-06-dan-role-showcase.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: '2023年8月', day: '2023年8月6日（週日）', time: '下午1:00', place: '法拉盛市政廳', tag: '展演', title: '京劇旦角展演專場',
       cn: '紐約梨園社京劇旦角展演專場', venue: '法拉盛市政廳 Flushing Town Hall', shots: 0,
       note: '2023廿夏京劇展演：紐約梨園社及其青年團主辦，演出廉錦極、鎖麟嚢、春秋配、拾玉鎸。',
       facts: [
@@ -5338,7 +5369,7 @@ const ZH = {
       ]
     },
     {
-      ts: '2023-08-20', img: '/assets/poster-2023-08-20-summer-workshop.webp', kind: 'community', art: 'opera', fmt: 'inperson', date: '2023年8月', day: '2023年8月20日（週日）', time: '下午1:00', place: '法拉盛市政廳', tag: '工作坊', title: '消夏戲曲工作坊',
+      ts: '2023-08-20', troupe: true, img: '/assets/poster-2023-08-20-summer-workshop.webp', kind: 'community', art: 'opera', fmt: 'inperson', date: '2023年8月', day: '2023年8月20日（週日）', time: '下午1:00', place: '法拉盛市政廳', tag: '工作坊', title: '消夏戲曲工作坊',
       cn: '2023 Summer Chinese Opera Workshop', venue: '法拉盛市政廳 Flushing Town Hall', shots: 0,
       note: '紐約梨園社青年團製作：京劇、崑曲、國畫、書法消夏匯演。',
       facts: [
@@ -5351,7 +5382,7 @@ const ZH = {
       ]
     },
     {
-      ts: '2019-02-16', img: '/assets/poster-2019-02-16-spring-concert-youth-troupe.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: '2019年2月', day: '2019年2月16日（週六）', time: '下午2:00 – 3:30', place: '法拉盛圖書館劇場', tag: '展演', title: '2019年紐約梨園社青年團京劇專場',
+      ts: '2019-02-16', troupe: true, img: '/assets/poster-2019-02-16-spring-concert-youth-troupe.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: '2019年2月', day: '2019年2月16日（週六）', time: '下午2:00 – 3:30', place: '法拉盛圖書館劇場', tag: '展演', title: '2019年紐約梨園社青年團京劇專場',
       cn: 'Spring Concert of Beijing Opera by Youth Troupe', venue: '法拉盛圖書館劇場 Flushing Library Auditorium', shots: 0,
       note: '紐約梨園社、紐約梨園社青年團舉辦，京劇清唱：旦角班及青年團成員，並演出《荷珠配》《武家坡》摺子戲。免費入場。',
       facts: [
@@ -5403,7 +5434,7 @@ const ZH = {
       ]
     },
     {
-      ts: '2026-02-01', img: '/assets/poster-2026-spring-concert.webp', program: '/assets/program-2026-spring-concert.webp', kind: 'stage', art: 'opera', fmt: 'inperson', feat: true, date: '2026年2月', day: '2026年2月1日（週日）', time: '下午 1:00 – 4:00', place: '法拉盛市政廳', tag: '專場', title: '春季師生專場演出',
+      ts: '2026-02-01', troupe: true, img: '/assets/poster-2026-spring-concert.webp', program: '/assets/program-2026-spring-concert.webp', kind: 'stage', art: 'opera', fmt: 'inperson', feat: true, date: '2026年2月', day: '2026年2月1日（週日）', time: '下午 1:00 – 4:00', place: '法拉盛市政廳', tag: '專場', title: '春季師生專場演出',
       cn: '2026 Spring Concert of Chinese Opera by Youth Troupe', venue: '法拉盛市政廳 Flushing Town Hall', shots: 0,
       note: '紐約梨園社製作：青年團春季專場，師生同台。',
       facts: [
@@ -5417,7 +5448,7 @@ const ZH = {
       ]
     },
     {
-      ts: '2023-11-19', img: '/assets/poster-2023-11-19-thanksgiving.webp', kind: 'community', art: 'opera', fmt: 'inperson', date: '2023年11月', day: '2023年11月19日（週日）', time: '下午 3:00 – 5:00', place: 'Superb Gallery of Art NYC · 曼哈頓', tag: '社區活動', title: '京劇與感恩：經典劇目《鎖麟囊》賞析',
+      ts: '2023-11-19', troupe: true, img: '/assets/poster-2023-11-19-thanksgiving.webp', kind: 'community', art: 'opera', fmt: 'inperson', date: '2023年11月', day: '2023年11月19日（週日）', time: '下午 3:00 – 5:00', place: 'Superb Gallery of Art NYC · 曼哈頓', tag: '社區活動', title: '京劇與感恩：經典劇目《鎖麟囊》賞析',
       cn: 'When Chinese Opera Meets Thanksgiving', venue: 'Superb Gallery of Art NYC', shots: 0,
       note: '紐約梨園社青年團舉辦：與親友相聚，透過經典劇目《鎖麟囊》一同感恩懷德。',
       facts: [
@@ -5431,7 +5462,7 @@ const ZH = {
       ]
     },
     {
-      ts: '2024-02-03', img: '/assets/poster-2024-02-03-spring-concert.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: '2024年2月', day: '2024年2月3日（週六）', time: '下午 1:00', place: '法拉盛市政廳', tag: '青年團', title: '2024紐約梨園社青年團京劇專場：張派《女起解》選段《三堂會審》',
+      ts: '2024-02-03', troupe: true, img: '/assets/poster-2024-02-03-spring-concert.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: '2024年2月', day: '2024年2月3日（週六）', time: '下午 1:00', place: '法拉盛市政廳', tag: '青年團', title: '2024紐約梨園社青年團京劇專場：張派《女起解》選段《三堂會審》',
       cn: 'Youth Troupe Jingju: Zhang-School "Woman Escorted Under Guard" & "The Trial"', venue: '法拉盛市政廳 Flushing Town Hall', shots: 0,
       note: '紐約梨園社製作：青年團京劇經典選段春季演唱會。',
       facts: [
@@ -5504,7 +5535,7 @@ const ZH = {
       ]
     },
     {
-      ts: '2025-03-15', img: '/uploads/lingke-poster.webp', youtube: 'https://youtube.com/playlist?list=PLhdFj4mpkMuKwfstZjiOgN9gpy3X33Kq6&si=rLKqitv1-0qMbyB1', kind: 'stage', art: 'opera', fmt: 'inperson', feat: true, date: '2025年3月', day: '2025年3月15日（週六）', time: '下午 1:30 – 5:30', place: 'Florence Gould Theater · 曼哈頓', tag: '展演', title: '青年團京劇崑曲展演專場',
+      ts: '2025-03-15', troupe: true, img: '/uploads/lingke-poster.webp', youtube: 'https://youtube.com/playlist?list=PLhdFj4mpkMuKwfstZjiOgN9gpy3X33Kq6&si=rLKqitv1-0qMbyB1', kind: 'stage', art: 'opera', fmt: 'inperson', feat: true, date: '2025年3月', day: '2025年3月15日（週六）', time: '下午 1:30 – 5:30', place: 'Florence Gould Theater · 曼哈頓', tag: '展演', title: '青年團京劇崑曲展演專場',
       cn: 'Youth Troupe Chinese Opera Concert', venue: 'L’Alliance New York · Florence Gould Theater', shots: 12,
       note: '青年團在本社春季文化交流節中的專場演出：四小時的午後，京劇與崑曲並陳。',
       facts: [
@@ -5535,7 +5566,7 @@ const ZH = {
       ]
     },
     {
-      ts: '2022-06-18', img: '/assets/poster-2022-06-18-teachers-students.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: '2022年6月', day: '2022年6月18日（週六）', time: '下午 1:00', place: '法拉盛市政廳', tag: '專場', title: '夏季師生交流京劇專場',
+      ts: '2022-06-18', troupe: true, img: '/assets/poster-2022-06-18-teachers-students.webp', kind: 'stage', art: 'opera', fmt: 'inperson', date: '2022年6月', day: '2022年6月18日（週六）', time: '下午 1:00', place: '法拉盛市政廳', tag: '專場', title: '夏季師生交流京劇專場',
       cn: 'Performance by Teachers and Students', venue: '法拉盛市政廳 Flushing Town Hall', shots: 0,
       note: '青年團師生同台：經典名段與三齣折子戲。',
       facts: [
@@ -5550,7 +5581,7 @@ const ZH = {
       ]
     },
     {
-      ts: '2022-03-19', img: '/assets/poster-2022-03-19-10th-anniversary.webp', kind: 'stage', art: 'opera', fmt: 'inperson', feat: true, date: '2022年3月', day: '2022年3月19日（週六）', time: '下午 1:00', place: '法拉盛市政廳', tag: '週年專場', title: '青年團十週年京劇專場',
+      ts: '2022-03-19', troupe: true, img: '/assets/poster-2022-03-19-10th-anniversary.webp', kind: 'stage', art: 'opera', fmt: 'inperson', feat: true, date: '2022年3月', day: '2022年3月19日（週六）', time: '下午 1:00', place: '法拉盛市政廳', tag: '週年專場', title: '青年團十週年京劇專場',
       cn: '10th Anniversary Jingju Concert', venue: '法拉盛市政廳 Flushing Town Hall', shots: 0,
       note: '青年團成立十週年：三齣折子戲、四段名段，另有笛子獨奏與獨舞。',
       facts: [
@@ -5702,7 +5733,7 @@ const ZH = {
   abCalBody: '書法班以「染毫書房」為名開課。授課老師來自美洲中華書法學會與北美書法家協會，自2015年起在此教授書法技法。課程不限年齡與程度，歡迎初學者。',
   abCalCta: '認識授課老師',
   abPeopleLabel: '組織架構',
-  abPeopleTitle: '十四個人，一個梨園社',
+  abPeopleTitle: '推動梨園社的人們',
   people: [
     { role: '理事長', names: ['Florence K. Yu'] },
     { role: '社長', names: ['Thomas Hill'] },
@@ -5839,6 +5870,7 @@ class Component extends DCLogic {
     mReveal: false,
     mReduce: false,
     who: 0,
+    yt: 0,
     pastN: 6,
     ev: { sort: 'upcoming', filter: 'all' },
     dd: null,
@@ -6591,8 +6623,7 @@ class Component extends DCLogic {
                 padding: '9px 11px', borderRadius: '3px', cursor: 'pointer', textDecoration: 'none', whiteSpace: 'nowrap',
                 background: oh ? 'var(--surface-tint-blush)' : (on ? 'var(--surface-page-alt)' : 'transparent'),
                 color: (oh || on) ? 'var(--text-accent)' : 'var(--text-primary)',
-                boxShadow: oh ? 'inset 2px 0 0 var(--accent-primary)' : 'inset 0 0 0 var(--accent-primary)',
-                transition: 'background 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 180ms var(--ease-out)'
+                transition: 'background 160ms var(--ease-out), color 160ms var(--ease-out)'
               }
             };
           })
@@ -6925,6 +6956,29 @@ class Component extends DCLogic {
       navItemsRight: navList.slice(3),
       goAbout: () => this.go('about'),
       goInstructors: () => this.go('brush'),
+      // Recent programme: the three newest past events marked `troupe: true`. Opens the event's popup.
+      ytProgList: (t.evPast || []).filter(e => e.troupe).sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, 3).map(e => ({
+        name: e.title,
+        from: e.date + ' · ' + e.venue,
+        open: () => {
+          const i = (t.evPast || []).slice().sort((a, b) => (b.ts || '').localeCompare(a.ts || '')).indexOf(e);
+          this.go('events');
+          this.setState({ ev: { sort: 'upcoming', filter: 'all' }, lb: i, lbImgIdx: 0, lbZoom: false });
+        }
+      })),
+      // Placeholder photos until the troupe's own pictures arrive: swap the four paths below.
+      ytSel: t.ytDo[this.state.yt],
+      ytSlides: t.ytDo.map((d, i) => ({
+        tab: d.tab,
+        shot: d.n,
+        pressed: this.state.yt === i ? 'true' : 'false',
+        pick: () => this.setState({ yt: i }),
+        photoStyle: {
+          backgroundImage: 'url("/assets/' + ['about-hero-yellow-robe.webp', 'youth-training-yueqin.jpg', 'youth-performing-backstage.jpg', 'youth-lectures-stage.jpg'][i] + '")',
+          backgroundPosition: '70% 30%',
+          opacity: this.state.yt === i ? 1 : 0
+        }
+      })),
       roster: t.instructors.map((p, i) => {
         const sel = this.state.who === i;
         return {
@@ -6942,7 +6996,6 @@ class Component extends DCLogic {
             display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px',
             padding: '16px 16px 16px 14px', cursor: 'pointer',
             borderBottom: '1px solid var(--border-subtle)',
-            borderLeft: '2px solid ' + (sel ? 'var(--accent-primary)' : 'transparent'),
             background: sel ? 'var(--surface-card)' : 'transparent',
             transition: 'background 160ms var(--ease-out), border-color 160ms var(--ease-out)'
           },
@@ -6960,8 +7013,7 @@ class Component extends DCLogic {
           color: m.tbc ? 'var(--text-tertiary)' : 'var(--text-primary)'
         },
         cardStyle: {
-          display: 'flex', flexDirection: 'column', gap: '12px', paddingTop: '26px',
-          borderTop: m.tbc ? '1px dashed var(--border-strong)' : '2px solid var(--accent-primary)'
+          display: 'flex', flexDirection: 'column', gap: '12px'
         }
       })),
       trustLoop: [...t.trust, ...t.trust],
