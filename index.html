@@ -710,9 +710,9 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 /* Youth Troupe activities: one photo card, four tabs. */
 .nycos-yt-card{position:relative;overflow:hidden;border-radius:24px;background:#141016;min-height:580px;display:flex}
 .nycos-yt-photo{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;transition:opacity 500ms var(--ease-out)}
-/* Training and Performing photos: keep the subject clear of the text by starting them a third of the way across, with a faded edge. */
-.nycos-yt-photo[data-shot="02"],.nycos-yt-photo[data-shot="03"]{left:30%;background-position:20% 30% !important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
-.nycos-yt-photo[data-shot="03"]{background-position:50% 30% !important}
+/* Watching, Training and Performing photos: keep the subject clear of the text by starting them a third of the way across, with a faded edge. */
+.nycos-yt-photo[data-shot="01"],.nycos-yt-photo[data-shot="02"],.nycos-yt-photo[data-shot="03"]{left:30%;background-position:20% 30% !important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
+.nycos-yt-photo[data-shot="01"],.nycos-yt-photo[data-shot="03"]{background-position:50% 30% !important}
 /* Lectures photo: shown whole on the right so the screen and both speakers stay in. Its black surround blends into the card. */
 .nycos-yt-photo[data-shot="04"]{left:34%;background-size:contain !important;background-position:100% 50% !important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
 .nycos-yt-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,13,15,0.95) 0%,rgba(18,13,15,0.85) 36%,rgba(18,13,15,0.3) 66%,rgba(18,13,15,0.05) 100%)}
@@ -729,7 +729,9 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 @media (max-width:760px){
   .nycos-yt-card{min-height:706px}
   .nycos-yt-photo[data-shot="02"],.nycos-yt-photo[data-shot="03"]{left:0;background-position:32% 0 !important;-webkit-mask-image:none;mask-image:none}
-  .nycos-yt-photo[data-shot="03"]{background-size:auto 45% !important;background-position:90% 0 !important;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 45%);mask-image:linear-gradient(180deg,#000 30%,transparent 45%)}
+  .nycos-yt-photo[data-shot="01"]{left:0;background-position:100% 0 !important}
+  .nycos-yt-photo[data-shot="01"],.nycos-yt-photo[data-shot="03"]{background-size:auto 45% !important;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 45%);mask-image:linear-gradient(180deg,#000 30%,transparent 45%)}
+  .nycos-yt-photo[data-shot="03"]{background-position:90% 0 !important}
   .nycos-yt-photo[data-shot="04"]{left:0;background-size:125% auto !important;background-position:50% 0 !important;-webkit-mask-image:none;mask-image:none}
   .nycos-yt-shade{background:linear-gradient(0deg,rgba(18,13,15,0.96) 0%,rgba(18,13,15,0.86) 62%,rgba(18,13,15,0.3) 100%)}
   .nycos-yt-content{padding:150px 22px 28px;gap:22px}
@@ -738,6 +740,15 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
   .nycos-yt-title{font-size:34px}
 }
 @media (prefers-reduced-motion: reduce){.nycos-yt-photo{transition:none}}
+/* Events page invite card: the troupe card layout with one workshop photo and no tabs. */
+.nycos-invite-card .nycos-yt-content{justify-content:center;padding-top:56px}
+.nycos-invite-shot{left:30%;background-image:url("/assets/events-invite-workshop.jpg");background-size:max(145%,860px) auto;background-position:22% 100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
+@media (max-width:760px){
+  .nycos-invite-card{min-height:0}
+  .nycos-invite-shot{left:0;background-size:auto 390px;background-position:60% -85px;-webkit-mask-image:linear-gradient(180deg,#000 230px,transparent 305px);mask-image:linear-gradient(180deg,#000 230px,transparent 305px)}
+  .nycos-invite-card .nycos-yt-shade{background:linear-gradient(180deg,rgba(18,13,15,0) 0,rgba(18,13,15,0.2) 220px,#141016 305px)}
+  .nycos-invite-card .nycos-yt-content{padding:285px 22px 28px}
+}
 /* Events figure is a wide cutout whose left ~46% is thin trailing ribbon and spear; its body is the
    right 54%. The body is centred in the free space between the text column and the card's right edge,
    so the room on either side of the dancer matches (at least 48px each), rather
@@ -2247,14 +2258,18 @@ main{animation:nycos-page-in 460ms var(--ease-soft) both}
 </div>
 </section>
 
-<section style="background:var(--surface-card);padding:72px 32px">
-<div class="nycos-grid-collapse" style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 340px;gap:64px;align-items:center">
+<section data-no-reveal="" style="background:var(--surface-card);padding:76px 32px">
+<div class="nycos-yt-card nycos-invite-card" style="max-width:1200px;margin:0 auto">
+<div class="nycos-yt-photo nycos-invite-shot"></div>
+<div class="nycos-yt-shade"></div>
+<div class="nycos-yt-content">
 <div style="display:flex;flex-direction:column;gap:16px">
-<span style="font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-accent)">{{ t.evHostLabel }}</span>
-<h2 style="font-family:var(--font-display);letter-spacing:-0.08em;font-weight:400;font-size:34px;color:var(--text-primary);margin:0;line-height:1.12;max-width:520px;text-wrap:pretty">{{ t.evHostTitle }}</h2>
-<p style="font-size:15.5px;line-height:1.7;color:var(--text-secondary);margin:0;max-width:560px;text-wrap:pretty">{{ t.evHostBody }}</p>
+<span style="font-family:var(--font-cjk-serif);font-size:16px;color:var(--color-gold)">邀請我們</span>
+<h2 class="nycos-yt-title">{{ t.evHostTitle }}</h2>
+<p style="font-size:16px;line-height:1.75;color:rgba(255,255,255,0.84);margin:0;text-wrap:pretty">{{ t.evHostBody }}</p>
 </div>
-<button class="nycos-cta-btn" type="button" onClick="{{ goContact }}" style="justify-self:start;font-family:var(--font-body);font-weight:500;font-size:14px;padding:14px 26px;margin:0;background:var(--accent-primary);color:#fff;border:none;border-radius:var(--radius-sm);text-decoration:none;cursor:pointer;transition:background 160ms var(--ease-out),transform var(--press-out) var(--ease-press-out);" style-hover="background:var(--accent-primary-hover)" style-active="transform:scale(0.97);transition:transform var(--press-in) var(--ease-press-in)">{{ t.evHostBtn }}</button>
+<button class="nycos-yt-cta" type="button" onClick="{{ goContact }}" style="border:none;margin:0;cursor:pointer">{{ t.evHostBtn }} →</button>
+</div>
 </div>
 </section>
 
@@ -6966,7 +6981,7 @@ class Component extends DCLogic {
           this.setState({ ev: { sort: 'upcoming', filter: 'all' }, lb: i, lbImgIdx: 0, lbZoom: false });
         }
       })),
-      // Placeholder photos until the troupe's own pictures arrive: swap the four paths below.
+      // One photo per tab, in the order of t.ytDo.
       ytSel: t.ytDo[this.state.yt],
       ytSlides: t.ytDo.map((d, i) => ({
         tab: d.tab,
@@ -6974,7 +6989,7 @@ class Component extends DCLogic {
         pressed: this.state.yt === i ? 'true' : 'false',
         pick: () => this.setState({ yt: i }),
         photoStyle: {
-          backgroundImage: 'url("/assets/' + ['about-hero-yellow-robe.webp', 'youth-training-yueqin.jpg', 'youth-performing-backstage.jpg', 'youth-lectures-stage.jpg'][i] + '")',
+          backgroundImage: 'url("/assets/' + ['youth-watching-performance.jpg', 'youth-training-yueqin.jpg', 'youth-performing-backstage.jpg', 'youth-lectures-stage.jpg'][i] + '")',
           backgroundPosition: '70% 30%',
           opacity: this.state.yt === i ? 1 : 0
         }
